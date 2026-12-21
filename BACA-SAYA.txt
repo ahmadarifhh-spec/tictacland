@@ -1,0 +1,28 @@
+TicTacLand - paket web untuk riset
+====================================
+
+Isi paket
+- index.html        : game (satu file)
+- assets/           : logo dan 7 packshot Tic Tac (Dua Kelinci)
+
+Game butuh internet saat dibuka (three.js dan font diambil dari CDN).
+Progres pemain tersimpan di browser masing-masing (localStorage).
+
+Cara membuat bisa dimainkan publik (pilih salah satu)
+1. itch.io (paling mudah untuk tes pemain)
+   - Buat project baru, Kind of project: HTML.
+   - Upload file ZIP ini, centang "This file will be played in the browser".
+   - Ukuran viewport: 1280 x 720, centang "Mobile friendly" dan "Fullscreen button".
+   - Visibility: Public (atau Restricted + password untuk tes terbatas).
+2. Netlify Drop (app.netlify.com/drop)
+   - Seret folder "tictacland-web" ke halaman itu. Langsung dapat link publik.
+3. GitHub Pages / hosting web apa pun
+   - Upload index.html dan folder assets ke root situs.
+
+Mode presentasi (jalan pintas koin, level, event) disembunyikan untuk pemain umum.
+Buka dengan menambahkan #demo di akhir alamat, contoh: https://alamat-game/#demo
+
+Catatan
+- Logo dan packshot adalah aset milik PT Dua Kelinci. Pastikan ada persetujuan
+  brand manager Tic Tac sebelum link dibagikan ke publik.
+- Pemain lain di hub adalah simulasi (bukan multiplayer sungguhan).
