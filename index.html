@@ -187,6 +187,18 @@ body.ob #bh{display:none}body.ob #bj{right:26px;bottom:34px;width:96px;height:96
  #hot.open button{min-height:52px;font-size:14px;border-radius:14px}
  body.menu #touch,body.menu #prompt,body.menu #combo{display:none!important}
 }
+#evPill{display:none}
+@media (max-width:700px),(pointer:coarse){
+ #evPill{display:flex;flex-direction:column;align-items:flex-start;pointer-events:auto;border:0;cursor:pointer;padding:4px 11px 3px;font:700 12px Fredoka,sans-serif;color:#231f20;text-align:left;transition:background .2s}
+ #evPill small{font-size:10px;line-height:1.15;color:#cc0200}
+ #evPill b{font:400 18px "Luckiest Guy",Fredoka,sans-serif;line-height:1.05;color:#cc0200}
+ #evPill.soon{animation:evP .8s ease-in-out infinite}
+ #evPill.hot{background:#cc0200;box-shadow:0 3px 0 #7a0100;animation:evP 1s ease-in-out infinite}
+ #evPill.hot small,#evPill.hot b{color:#fff}
+}
+#evPill[hidden]{display:none!important}
+@keyframes evP{50%{transform:scale(1.07)}}
+@media (prefers-reduced-motion:reduce){#evPill{animation:none!important}}
 </style>
 </head>
 <body>
@@ -197,6 +209,7 @@ body.ob #bh{display:none}body.ob #bj{right:26px;bottom:34px;width:96px;height:96
   <img id="logo" src="assets/logo-tictac.png" alt="Tic Tac Makanan Ringan Pilus">
   <div class="card fr"><small id="lvT">Level 1</small><div class="bar" id="xpBar"><i></i></div></div>
   <div class="card fr hs"><small>Koin</small><b id="coins">0</b></div>
+  <button class="card fr" id="evPill" type="button" aria-label="Hitung mundur Bungkus Raksasa"><small id="evPS">Bungkus Raksasa jatuh</small><b id="evPT">3:00</b></button>
   <div class="card fr" id="jobCard" hidden><small>Kurir Tic Tac</small><span id="jobT"></span><div class="bar" id="jobBar"><i></i></div></div>
   <div class="card fr" id="misCard"><small>Misi</small><span id="misT"></span><div class="bar" id="misBar"><i></i></div></div>
   <div class="card fr" id="wkCard"><small id="wkN"></small><span id="wkT"></span></div>
@@ -676,6 +689,9 @@ function hud(){
  if(S.teh>0)chips.push(`<span class="chip">Es Teh ${Math.ceil(S.teh)} dtk</span>`);if(S.sambal>0)chips.push(`<span class="chip">Sambal ${Math.ceil(S.sambal)} dtk</span>`);
  $('chips').innerHTML=chips.join('');
  const m=Math.floor(Math.max(0,evT)/60),s=Math.floor(Math.max(0,evT)%60);$('evc').textContent=EV.st==='idle'?`Bungkus Raksasa jatuh dalam ${m}:${s<10?'0':''}${s}`:EV.st==='fall'?'Bungkus Raksasa jatuh sekarang!':`Rebutan di tengah hub! ${Math.ceil(EV.t)} dtk`;
+ {const pl=$('evPill'),far=Math.hypot(P.pos.x,P.pos.z)>R_HUB;pl.classList.toggle('soon',EV.st==='idle'&&evT<=15);pl.classList.toggle('hot',EV.st!=='idle');
+  $('evPS').textContent=EV.st==='idle'?'Bungkus Raksasa jatuh':far?'Ketuk: ke tengah hub':EV.st==='fall'?'Bungkus Raksasa':'Rebutan butir event';
+  $('evPT').textContent=EV.st==='idle'?`${m}:${s<10?'0':''}${s}`:EV.st==='fall'?'JATUH!':`${Math.ceil(EV.t)} dtk`;}
  const mi=S.mis.find(x=>x.p>=x.c)||S.mis[0];if(mi){const d=MPOOL.find(q=>q.k===mi.k);$('misT').textContent=mi.p>=mi.c?`Selesai: ${d.t(mi.c)}. Klaim!`:`${d.t(mi.c)} (${fmtN(Math.min(mi.p,mi.c))}/${fmtN(mi.c)})`;$('misBar').firstChild.style.width=Math.min(100,mi.p/mi.c*100)+'%';$('misCard').classList.toggle('done',mi.p>=mi.c);}
  $('jobCard').hidden=!JOB.on;if(JOB.on){const r=Math.max(0,JOB.lim-JOB.t);$('jobT').textContent=`Ke Warung ${JOB.I.f} · ${fmtT(r)}`;$('jobBar').firstChild.style.width=r/JOB.lim*100+'%';}
  const W=WEEK();$('wkN').textContent=W.n;$('wkT').textContent=W.b+(S.wk.done&&!S.wk.cl?' · hadiah siap diklaim!':'');
@@ -884,7 +900,11 @@ $('pbody').addEventListener('click',e=>{const t=e.target.closest('button[data-a]
  save();renderPanel();hud();});
 $('px').addEventListener('click',closePanel);
 $('panel').addEventListener('click',e=>{if(e.target===$('panel'))closePanel();});
-$('prompt').addEventListener('click',()=>{audio();interact();});$('menuFab').addEventListener('click',()=>{audio();const o=!$('hot').classList.contains('open');$('hot').classList.toggle('open',o);document.body.classList.toggle('menu',o);$('menuFab').setAttribute('aria-expanded',o);$('menuFab').textContent=o?'Tutup':'Menu';});
+$('prompt').addEventListener('click',()=>{audio();interact();});
+$('evPill').addEventListener('click',()=>{audio();if(mode!=='free')return;const far=Math.hypot(P.pos.x,P.pos.z)>R_HUB;
+ if(EV.st!=='idle'&&far){closePanel();closeMenu();toHub();toast('Ke tengah Tongkrongan, rebut butirnya!');}
+ else if(EV.st!=='idle')toast('Ambil butir event di tengah Tongkrongan, luck ×8!');
+ else toast(`Bungkus Raksasa jatuh di tengah Tongkrongan tiap ${Math.round(EVERY/60)} menit. Butirnya luck ×8!`);});$('menuFab').addEventListener('click',()=>{audio();const o=!$('hot').classList.contains('open');$('hot').classList.toggle('open',o);document.body.classList.toggle('menu',o);$('menuFab').setAttribute('aria-expanded',o);$('menuFab').textContent=o?'Tutup':'Menu';});
 document.querySelectorAll('#hot button').forEach(b=>b.addEventListener('click',()=>{audio();closeMenu();$('menuFab').textContent='Menu';const p=b.dataset.p;if(p==='hub'){toHub();toast('Kembali ke Tongkrongan Fanatictac');}else if(p==='motor')toggleRide();else openPanel(p);}));
 $('demoBtn').addEventListener('click',()=>openPanel('demo'));$('misCard').addEventListener('click',()=>openPanel('misi'));$('exitBtn').addEventListener('click',()=>exitObby());
 $('decoBtn').addEventListener('click',()=>openPanel('rumah'));$('houseExit').addEventListener('click',()=>exitHouse());$('raceExit').addEventListener('click',()=>exitRace());
@@ -975,7 +995,7 @@ function stepFree(dt){
  setPrompt(nearZone?ZTXT[nearZone.kind]+(nearZone.kind==='ujian'?': '+OBBY[nearZone.i].n:''):P.sit?'Berdiri':nearSeat()?'Duduk nongkrong':null);
  let near=0;for(const o of npcs)if(o.a.g.position.distanceTo(P.pos)<7.5)near++;
  if(near>=2||(P.sit&&near>=1)){if(nongkrong<=0)toast('Nongkrong Asik! Luck & XP +30%');nongkrong=15;}else if(nongkrong>0)nongkrong-=dt;
- if(EV.st==='idle'){evT-=dt;if(evT<=0)startEvent();}
+ if(EV.st==='idle'){const pv=evT;evT-=dt;if(pv>10&&evT<=10){toast('Bungkus Raksasa jatuh 10 detik lagi! Ke tengah Tongkrongan');tone(880,.15,'square',.03,1.2);}if(evT<=0)startEvent();}
  else if(EV.st==='fall'){EV.v+=40*dt;EV.y-=EV.v*dt;EV.spr.position.y=Math.max(5,EV.y+5);EV.warn.material.opacity=.4+Math.sin(T*12)*.3;if(EV.y<=0)landEvent();}
  else if(EV.st==='active'){EV.t-=dt;if(EV.fade>0){EV.fade-=dt;EV.spr.material.opacity=Math.max(0,EV.fade/2.5);}if(EV.t<=0||!PIL.some(p=>p.ev))endEvent();}}
 function stepObby(dt,landed,wasGround){
