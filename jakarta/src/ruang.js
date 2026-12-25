@@ -3,7 +3,9 @@ import * as T from 'three';
 import { U, M } from './bahan.js';
 import { MB } from './model.js';
 import { Isi } from './perabot.js';
-import { JENIS_, kenali, BARANG } from './tempat.js';
+import { JENIS_, BARANG } from './tempat.js';
+import { kenali, jamBuka } from './jam.js';
+import { akhirPekan } from './waktu.js';
 import { namaPapan } from './tekstur.js';
 import { gaya, OP } from './orang.js';
 import * as SU from './suara.js';
@@ -19,9 +21,9 @@ export class Ruang{ constructor(c,DR){ this.tb=1;this.ta=3;this.aromaT=8; this.c
     const p=el('div');p.id='proses';p.innerHTML='<b></b><i><u></u></i>';const k=el('button');k.id='krj';k.type='button';const t=el('div');t.id='tepat';t.innerHTML='<b></b><span></span><div><i></i><u></u></div><button type="button">Tekan pas di tengah</button>';document.body.append(p,k,t);k.addEventListener('click',()=>this.lihatKeranjang());
     c.D.onLoad.push(e=>this.baca(e));for(const e of c.D.near.values())if(e.r)this.baca(e) }
   /* ---------- pintu di kota ---------- */
-  baca(e){ const a=e.r.pintu;e.pintu=[];if(!a)return; for(let i=0;i<a.length;i+=6){const k=a[i+3],ix=a[i+4],j=kenali(k,ix);if(!j)continue;const J=JENIS_[j];e.pintu.push({x:e.x+a[i],z:e.z+a[i+1],r:a[i+2],k,j,J,w:a[i+5],n:J.nama?J.nama(ix):namaPapan(k,ix)||J.n,id:e.tx+'_'+e.tz+'_'+i})} this.tp=0 }
+  baca(e){ const a=e.r.pintu;e.pintu=[];if(!a)return; for(let i=0;i<a.length;i+=7){const k=a[i+3],ix=a[i+4],j=kenali(k,ix);if(!j)continue;const J=JENIS_[j];e.pintu.push({x:e.x+a[i],z:e.z+a[i+1],r:a[i+2],k,j,J,w:a[i+5],jam:jamBuka(j,a[i+6])||J.jam,n:J.nama?J.nama(ix):namaPapan(k,ix)||J.n,id:e.tx+'_'+e.tz+'_'+i})} this.tp=0 }
   pindai(){ const {P,D}=this.c,A=[];for(const e of D.near.values())if(e.pintu&&P.x>e.x-130&&P.x<e.x+TILE+130&&P.z>e.z-130&&P.z<e.z+TILE+130)for(const o of e.pintu){const d=hypot(o.x-P.x,o.z-P.z);if(d<130){o.d=d;A.push(o)}} A.sort((a,b)=>a.d-b.d);this.dekat=A }
-  buka_(o){ const [a,b]=o.J.jam,j=this.c.D.jam;return a===b||(a<b?j>=a&&j<b:j>=a||j<b) }
+  buka_(o){ const [a,b]=o.jam||o.J.jam,j=this.c.D.jam;if((o.j==='bank'||o.j==='kantor'||o.j==='sekolah')&&akhirPekan(this.S.hari))return false;return a===b||(a<b?j>=a&&j<b:j>=a||j<b) }
   terdekat(){ const L={},{P,D}=this.c; for(const e of D.near.values())for(const o of e.pintu||[]){const d=hypot(o.x-P.x,o.z-P.z);if(!L[o.j]||d<L[o.j].d)L[o.j]={o,d}} return Object.values(L).sort((a,b)=>a.d-b.d) }
   indra(dt){ // telinga dan hidung di trotoar: bunyi toko dari arahnya, aroma dapur, hawa dingin dari pintu
     const {P,C}=this.c;if(P.kunci||P.y>3)return;const A=this.dekat.filter(o=>o.d<(P.kend?9:15)&&this.buka_(o)); if((this.tb-=dt)<0){this.tb=ac(.5,1.5);const o=A[random()*min(4,A.length)|0];if(o){const a=sudut(atan2(o.x-P.x,o.z-P.z)-(C.yaw||0));SU.dariToko(o.J.suara,-sin(a)*.9,min(.9,2.6/(2.2+o.d)))}}
@@ -29,7 +31,7 @@ export class Ruang{ constructor(c,DR){ this.tb=1;this.ta=3;this.aromaT=8; this.c
   luarTick(dt){ this.indra(dt); if((this.tp-=dt)<0){this.tp=.5;this.pindai()} const {P,D,HP,cam}=this.c; // orang keluar masuk toko
     if((this.tl-=dt)<0){ this.tl=ac(2,5); const A=this.dekat.filter(o=>o.d>5&&o.d<38&&o.k<20&&this.buka_(o)&&!this.luar.some(h=>h.o===o)); if(A.length&&this.luar.length<(HP?2:6)){const o=pk(A.slice(0,12)),g=gaya();this.luar.push({o,x:o.x-sin(o.r)*.1,z:o.z-cos(o.r)*.1,y:0,r:o.r,laju:0,fase:random()*6,pose:'jalan',g,t:0,tj:ac(1.7,2.3),lama:ac(5,12),ps:pk(['hp','ngobrol','jalan','hp','makan','nelpon'])})} }
     for(const h of this.luar){ h.t+=dt;const o=h.o,s=(h.x-o.x)*sin(o.r)+(h.z-o.z)*cos(o.r); let v=0;if(h.f===undefined){v=1.1;if(s>h.tj){h.f=0;h.t=0;h.pose=h.ps;h.rt=o.r+ac(-1.5,1.5)}}else if(h.t<h.lama)h.r+=sudut((h.diajak>0?atan2(P.x-h.x,P.z-h.z):h.rt)-h.r)*min(1,dt*4);else{h.pose='jalan';h.r+=sudut(o.r+PI-h.r)*min(1,dt*6);if(abs(sudut(o.r+PI-h.r))<.3)v=1.1;if(s<.05)h.mati_=1} h.diajak=max(0,(h.diajak||0)-dt);if(h.diajak>0&&h.f!==undefined){h.lama=max(h.lama,h.t+1)} h.laju=v;h.x+=sin(h.r)*v*dt;h.z+=cos(h.r)*v*dt;h.fase+=dt*(v?v*1.75+2.1:1);if(hypot(h.x-P.x,h.z-P.z)>70)h.mati_=1 } this.luar=this.luar.filter(h=>!h.mati_) }
-  targetLuar(){ const {P}=this.c;for(const o of this.dekat){if(o.d>14)break;const dx=P.x-o.x,dz=P.z-o.z,v=dx*sin(o.r)+dz*cos(o.r),u=dx*cos(o.r)-dz*sin(o.r);if(v>-.4&&v<2.3&&abs(u)<o.w/2+.4){const b=this.buka_(o);return{l:b?'Masuk '+o.n:o.n+' tutup, buka jam '+jamTeks(o.J.jam[0]),p:b?'Masuk':'Tutup',j:'gedung',o,b,d:hypot(u*.6,v)}}} return null }
+  targetLuar(){ const {P}=this.c;for(const o of this.dekat){if(o.d>14)break;const dx=P.x-o.x,dz=P.z-o.z,v=dx*sin(o.r)+dz*cos(o.r),u=dx*cos(o.r)-dz*sin(o.r);if(v>-.4&&v<2.3&&abs(u)<o.w/2+.4){const b=this.buka_(o);return{l:b?'Masuk '+o.n:(o.j==='bank'||o.j==='kantor'||o.j==='sekolah')&&akhirPekan(this.S.hari)?o.n+' libur akhir pekan':o.n+' tutup, buka jam '+jamTeks((o.jam||o.J.jam)[0]),p:b?'Masuk':'Tutup',j:'gedung',o,b,d:hypot(u*.6,v)}}} return null }
   /* ---------- masuk dan keluar ---------- */
   potret(o){ const {c}=this,{rd,PS}=c,k=this.k2,x=o.x+sin(o.r)*1.9,z=o.z+cos(o.r)*1.9;k.position.set(x,1.75,z);k.lookAt(x+sin(o.r)*9,1.9,z+cos(o.r)*9);k.updateMatrixWorld(); const a=rd.autoClear;rd.setRenderTarget(this.rt);rd.autoClear=true;rd.clear();rd.render(c.scene,k);rd.setRenderTarget(null);rd.autoClear=a }
   async masuk(o){ const {c,DR}=this,{P,L,KR}=c;if(this.aktif||this.sb||DR.sibuk||P.kend)return;this.sb=1;P.kunci=1;c.panel(null);SU.pintu();$('tirai').classList.add('on');await DR.tunggu(330);DR.CK.tutup();

@@ -89,3 +89,16 @@ body:has(#tepat.on) #sentuh,body:has(#tepat.on) #gaya,body:has(#tepat.on) #ajak,
 @media(max-width:560px){.hp #gaya{bottom:calc(172px + env(safe-area-inset-bottom))}.hp #ajak{bottom:calc(228px + env(safe-area-inset-bottom))}}
 .hp #krj{right:auto;left:14px;top:calc(140px + env(safe-area-inset-top))}
 @media(max-height:480px){.hp #krj{left:14px;top:calc(136px + env(safe-area-inset-top))}}
+
+#babak{position:fixed;z-index:9;left:50%;top:calc(14px + env(safe-area-inset-top));transform:translate(-50%,-16px);width:max-content;max-width:min(60vw,460px);text-align:center;opacity:0;transition:opacity .8s,transform .8s;pointer-events:none;text-shadow:0 1px 3px #000,0 0 16px #000}#babak.on{opacity:1;transform:translate(-50%,0)}#babak b{display:block;font:700 26px/1.1 "Barlow Condensed",sans-serif}#babak span{display:block;margin-top:4px;font:500 16px/1.35 Barlow,Arial}.sinema #babak,body.cakap #babak,.kamar #babak,body:has(#notif.on) #babak,body:has(.panel.on) #babak{opacity:0}
+@media(orientation:portrait){#babak{top:calc(34% + env(safe-area-inset-top));max-width:84vw}}
+body:has(#besar.on) #batin,body:has(#besar.on) #babak{opacity:0}
+.sinema #besar.on{opacity:1!important}.sinema #pilih{z-index:23}.sinema #batin{z-index:22}
+.kekasih{display:flex;gap:14px;align-items:center;margin:4px 0 12px}.kekasih>i{flex:none;width:64px;height:64px;border-radius:50%;font:700 30px/64px Barlow,Arial;text-align:center}.kekasih b,.kekasih span{display:block}.kekasih b{font:700 25px/1.1 "Barlow Condensed",sans-serif}.kekasih span{opacity:.85;font-weight:500}.kekasih .tahap{color:#ffb3cd;opacity:1}.hatib{display:block;height:9px;border-radius:5px;background:#ffffff22;overflow:hidden;margin-bottom:10px}.hatib b{display:block;height:100%;background:#e8648f}.petunjuk{color:#ffe3a3;opacity:1}.asmara>i{background:#d8437a}.baris.hati b{color:#ffb3cd}
+.profil{border-radius:18px;padding:120px 20px 20px;margin:6px 0 14px}.profil b{display:block;font:700 34px/1.1 "Barlow Condensed",sans-serif}.profil span{display:block;opacity:.9;font-weight:500}.profil p{margin:12px 0;font:italic 500 18px/1.4 Barlow,Arial}
+@media(orientation:portrait){.hp #pesan{bottom:calc(286px + env(safe-area-inset-bottom))}}
+
+#pilih p{margin:0 0 3px;background:#f3efe6;color:#1b2430;border-radius:16px;padding:10px 16px;font:600 17px/1.35 Barlow,Arial;max-width:min(88vw,440px)}body:has(#pilih.on) #batin,body:has(#pilih.on) #pesan{opacity:0}
+.sinema #pilih,.hp.sinema #pilih{left:50%;right:auto;transform:translateX(-50%);bottom:calc(10vh + 12px);align-items:stretch;width:min(92vw,460px)}
+@media(orientation:portrait){#babak{top:calc(41% + env(safe-area-inset-top))}}@media(max-height:480px){.sinema #pilih,.hp.sinema #pilih{bottom:11vh;gap:4px}#pilih p{padding:7px 13px;font-size:15px}}
+body:has(#pesan.on) #babak{opacity:0}
