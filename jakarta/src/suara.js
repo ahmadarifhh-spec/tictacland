@@ -36,3 +36,7 @@ let tl=[],tT=null; export function tempat(n){ if(!A)return;for(const l of tl){l.
 export const filmSuara=j=>{ const N=j==='Horor'?[[110,117],[104,155],[98,104]]:j==='Komedi'?[[392,494],[440,554],[523,659]]:[[262,330],[220,330],[196,294]];for(let i=0;i<7;i++)N[i%3].forEach(f=>nada(f,i*2.1,2.2,.035,j==='Komedi'?'triangle':'sine',j==='Horor'?f*.94:undefined));if(j==='Horor'){nada(1400,10.4,.7,.07,'sawtooth',900);desis(10.4,.8,.12,2500,.6)} };
 /* bunyi toko terdengar dari jalan, sesuai arah dan jaraknya */
 export const dariToko=(n,pan,g)=>{ if(!A||A.state!=='running')return;const t=TEMPAT[n];if(!t)return;const L=t.e.filter(e=>e[0]<10);if(L.length)diArah(pan,g,pk1(L)[1]) };
+// standar motor dinaikkan, batuk, dan orang berseru
+export const standar=()=>{nada(1450,0,.035,.05,'square',900);nada(310,.03,.09,.07,'triangle',180);desis(.02,.07,.12,2600,2)};
+export const batuk=()=>{for(const t of[0,.26,.44]){desis(t,.11,.2,700,1.1);nada(190,t,.09,.05,'sawtooth',120)}};
+export const teriak=()=>{nada(420,0,.28,.06,'sawtooth',560);desis(0,.24,.06,1500,1.4)};

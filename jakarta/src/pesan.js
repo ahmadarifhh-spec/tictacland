@@ -1,6 +1,7 @@
 // Isi pesan HP dari orang-orang terdekat. {n} = nama pemain, {s} = sapaan, {p} = nama pasangan.
 // w = syarat muncul, b = pilihan balasan [teks, jawaban, pengaruh, kerja khusus]
-export const KONTAK={ibu:['Ibu','#c86a7a'],raka:['Raka','#3f8fc0'],tuti:['Bu Tuti (kos)','#5a9a6a'],dia:['','#d86a94']};
+export const KONTAK={ibu:['Ibu','#c86a7a'],raka:['Raka','#3f8fc0'],tuti:['Bu Tuti (kos)','#5a9a6a'],dia:['','#d86a94'],grup:['Warga RT 05','#4a7a5a'],atasan:['Bram, atasan','#5a6a8a'],bank:['Bank','#2a6a9a'],usaha:['Usahaku','#a8742a'],pinjol:['Pinjaman kilat','#a83a3a'],ratna:['Ratna','#8a6a9a'],darma:['Darma','#6a7a4a']};
+export const TANPABALAS=['bank','usaha','pinjol'];
 export const PESAN=[
  {i:'ibu1',d:'ibu',w:s=>s.hari>=1,t:'{n}, sudah sampai kos, Nak? Ibu kepikiran terus dari tadi.',b:[['Sudah, Bu. Kamarnya enak.','Alhamdulillah. Jangan lupa makan ya, Nak.',{hati:7,teman:6}],['Sudah. Agak sepi, Bu.','Nanti juga ramai. Ibu selalu di sini kalau kamu mau cerita.',{hati:9,teman:9}]]},
  {i:'raka1',d:'raka',w:s=>s.main>2,t:'Woi {n}! Raka nih, teman SMA. Katanya udah di Jakarta? Kapan ngopi?',b:[['Ayo! Kangen gue.','Gas. Kabarin aja, gue selalu nganggur sore.',{teman:12,hati:4}],['Lagi capek nih, Ka.','Santai. Istirahat dulu, Jakarta nggak ke mana-mana.',{teman:7,sabar:4}]]},
