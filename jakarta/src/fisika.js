@@ -1,5 +1,5 @@
 // Fisika benda jatuh dan tabrakan memakai Jolt Physics (MIT). Permainan tetap jalan bila mesin ini gagal dimuat.
-import * as T from 'three';
+import * as T from '../vendor/three.module.min.js';
 import { PROP, PI_ } from './lapis.js';
 const {sin,cos,hypot,floor,min,max,abs,PI,random}=Math;
 // benda yang bisa terpental: massa (kg) dan kecepatan minimal penabrak

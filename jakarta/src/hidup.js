@@ -1,5 +1,5 @@
 // Kehidupan kota: cuaca, pedagang keliling, kereta, pesawat, hewan, burung, layang-layang, bola, asap, sorot lampu.
-import * as T from 'three';
+import * as T from '../vendor/three.module.min.js';
 import { U, M } from './bahan.js';
 import { modelHidup, KENDARAAN } from './model.js';
 import { gaya , irama } from './orang.js';

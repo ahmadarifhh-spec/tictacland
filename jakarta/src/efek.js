@@ -1,5 +1,5 @@
 // Efek khusus (percikan, debu, asap, cipratan, daun, kembang api) memakai Effekseer (MIT).
-import * as T from 'three';
+import * as T from '../vendor/three.module.min.js';
 import { U } from './bahan.js';
 const {max,min,hypot}=Math, b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)).buffer;
 const TERANG={percik:1,pukulan:1,api:1,kembangapi:1,kembangapi2:1}; // efek yang bersinar sendiri

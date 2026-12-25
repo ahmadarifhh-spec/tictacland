@@ -1,5 +1,5 @@
 // Udara: serbuk debu yang menyala kena matahari dan daun kering yang melayang turun.
-import * as T from 'three';
+import * as T from '../vendor/three.module.min.js';
 import { U } from './bahan.js';
 const {random}=Math;
 export class Udara{ constructor(scene,hp){ const n=hp?150:340,m=hp?18:40; this.u={mod:{value:new T.Vector3},cam:{value:new T.Vector3},t:U.waktu,scol:{value:new T.Color},sun:{value:new T.Vector3},k:{value:0},px:{value:1}};

@@ -1,6 +1,7 @@
 // Warga: tubuh, baju, dan rambut asli (MakeHuman, CC0); sendi dihitung per orang dan ditekuk di shader.
+import { bukaGz } from './buka.js';
 import { pakaiCahaya } from './cahaya.js';
-import * as T from 'three';
+import * as T from '../vendor/three.module.min.js';
 import { M, U } from './bahan.js';
 const {sin,cos,PI,max,min,abs,hypot}=Math;
 // rantai: 0 badan 1 kepala 2 kakiKi 3 kakiKa 4 lenganKi 5 lenganKa
@@ -105,7 +106,7 @@ export function pose(h,dt){ const K=h.K||(h.K=new Float32Array(12)),q=h.fase||0,
   if(h.lihat)g[9]+=h.lihat; const jl=v>.1&&IKUT[p]; h.bj=jl?min(1,(h.bj||0)+(dt||1)*7):0; if(!jl){h.f1=(h.f1||0)*.8;h.f2=(h.f2||0)*.8;h.yh=(h.yh||0)*.8} const t=dt===undefined?1:min(1,dt*11),tk=jl?max(t,h.bj*h.bj):t; for(let i=0;i<12;i++)K[i]+=(g[i]-K[i])*(i<4?tk:jl?max(t,min(1,dt*20)):t); return K }
 const w0=h=>(h.g?.w?.[1]||1)%97+(h.g?.w?.[0]||1)%13;
 export class Kerumunan{ constructor(scene,hp){ this.scene=scene;this.hp=hp;this.tp={};this.q=new T.Matrix4;this.e=new T.Euler;this.qq=new T.Quaternion;this.v=new T.Vector3;this.s=new T.Vector3 }
-  async muat(info,aniso){ const u=new URL('../data/'+(info.orang||'orang.bin'),import.meta.url),r=await fetch(u); let b=u.pathname.endsWith('.json')?Uint8Array.from(atob((await r.json()).d),c=>c.charCodeAt(0)).buffer:await r.arrayBuffer(); const g=new Uint8Array(b); if(g[0]===31&&g[1]===139)b=await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+  async muat(info,aniso){ const u=new URL('../data/'+(info.orang||'orang.bin'),import.meta.url),r=await fetch(u); let b=u.pathname.endsWith('.json')?Uint8Array.from(atob((await r.json()).d),c=>c.charCodeAt(0)).buffer:await r.arrayBuffer(); const g=new Uint8Array(b); if(g[0]===31&&g[1]===139)b=await bukaGz(b);
     const n=new DataView(b).getUint32(0,true),H=JSON.parse(new TextDecoder().decode(new Uint8Array(b,4,n))),o=4+n,L=new T.TextureLoader; const tx=(f,srgb)=>L.loadAsync(new URL('../aset/'+f+'.webp',import.meta.url).href).then(t=>{if(this.hp&&!srgb){const c=document.createElement('canvas');c.width=c.height=512;c.getContext('2d').drawImage(t.image,0,0,512,512);t=new T.CanvasTexture(c)}t.flipY=false;t.anisotropy=aniso;if(srgb)t.colorSpace=T.SRGBColorSpace;return t});
     await Promise.all(H.map(async h=>{ const hd=h.n==='jaket'&&!this.hp?'_hd':'',[w,nm]=await Promise.all([tx('o_'+h.n+hd,true),tx('o_'+h.n+hd+'_n')]);{let y=0,z=0,k=0;const Pq=new Int16Array(b,o+h.P,h.v*4),Jq=new Uint8Array(b,o+h.J,h.v*4);for(let i=0;i<h.v;i++)if(Jq[i*4+3]===12){y+=Pq[i*4+1]/16000;z+=Pq[i*4+2]/16000;k++}h.mata=k?[y/k,z/k]:[1.59,.14]} const [m,d]=bahan(h,w,nm); const A=(C,a,k,nz)=>new T.BufferAttribute(new C(b,o+a,h.v*k),k,nz); const P=A(Int16Array,h.P,4,true),N=A(Int8Array,h.N,4,true),V=A(Uint16Array,h.U,2,true),J=A(Uint8Array,h.J,4,true);
       const p2=new Float32Array(h.v*3);for(let i=0;i<h.v;i++)for(let k=0;k<3;k++)p2[i*3+k]=P.array[i*4+k]/16000; const P3=new T.BufferAttribute(p2,3);

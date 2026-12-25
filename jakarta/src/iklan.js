@@ -1,5 +1,5 @@
 // Gambar spanduk warung tenda, gerobak, kios, gapura, dan baliho. Semua nama usaha di sini karangan.
-import * as T from 'three';
+import * as T from '../vendor/three.module.min.js';
 // kelompok: x, y, lebar, tinggi, kolom, jumlah gambar (piksel pada kanvas 2048)
 export const IKLAN={ tenda:[0,0,1024,256,2,8], muka:[0,1024,512,224,4,8], atas:[0,1472,512,84,4,8], baliho:[0,1640,512,268,4,4], gapura:[0,1908,512,62,4,4], kios:[0,1970,512,78,4,4] };
 const F=(p,m)=>`${m?'italic 900':'700'} ${p}px "Barlow Condensed","Arial Narrow",Impact,Arial,sans-serif`;

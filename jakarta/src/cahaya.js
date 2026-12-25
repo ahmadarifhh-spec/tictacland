@@ -1,6 +1,6 @@
 // Cahaya setempat: peta cahaya dari atas (lampu jalan, toko, tenda, lampu kendaraan) dan peta keterbukaan langit (gang gelap, tempat terbuka terang).
 // Kedua peta dibaca oleh semua bahan luar ruang, sehingga lampu toko benar-benar jatuh ke trotoar, tembok, mobil, dan orang.
-import * as T from 'three';
+import * as T from '../vendor/three.module.min.js';
 import { PROP, PI_ } from './lapis.js';
 import { JAMP, dalamJam } from './jam.js';
 const {sin,cos,floor,hypot,min,max,abs}=Math, LB=144, NO=72;

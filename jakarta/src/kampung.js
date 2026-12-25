@@ -1,5 +1,5 @@
 // Kampung halaman: dunia kecil tersendiri. Rumah Ibu menurut daerah asal, dan membaik setiap kali pemain mengirim uang.
-import * as T from 'three';
+import * as T from '../vendor/three.module.min.js';
 import { M, U } from './bahan.js';
 import { MB, S } from './model.js';
 import { gaya, irama, OP } from './orang.js';

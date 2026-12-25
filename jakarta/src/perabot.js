@@ -1,5 +1,5 @@
 // Perabot dan bahan untuk ruang dalam: lantai, dinding, rak berisi barang, meja, kulkas, cermin, dan lain-lain.
-import * as T from 'three';
+import * as T from '../vendor/three.module.min.js';
 import { M } from './bahan.js';
 import { MB, S } from './model.js';
 import { papanKanvas, teksPas } from './rambu.js';

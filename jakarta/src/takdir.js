@@ -1,5 +1,5 @@
 // Takdir: kejadian yang muncul dari keadaan, bukan dari daftar misi. Keputusan pemain disimpan di S.td dan mengubah dunia untuk seterusnya.
-import * as T from 'three';
+import * as T from '../vendor/three.module.min.js';
 import * as SU from './suara.js';
 import { M } from './bahan.js';
 import { MB, S as B } from './model.js';

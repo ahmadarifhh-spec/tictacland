@@ -1,5 +1,5 @@
 // Semua tekstur digambar dengan kode (tanpa aset pihak lain).
-import * as T from 'three';
+import * as T from '../vendor/three.module.min.js';
 import { LAPIS, NLAPIS, PAPAN } from './lapis.js';
 const R=(s=>()=>{s=s*16807%2147483647;return(s-1)/2147483646})(7331);
 const rr=(a,b)=>a+R()*(b-a), pk=a=>a[R()*a.length|0], S=512;

@@ -1,5 +1,5 @@
 // Adegan kehidupan di pinggir jalan: nongkrong, catur, gitaran, menyapu, tukang sayur, ojek mangkal, juru parkir, galian, cuci motor.
-import * as T from 'three';
+import * as T from '../vendor/three.module.min.js';
 import { M } from './bahan.js';
 import { modelAdegan, KENDARAAN } from './model.js';
 import { gaya } from './orang.js';

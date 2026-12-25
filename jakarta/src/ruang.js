@@ -1,5 +1,5 @@
 // Ruang dalam: semua toko dan gedung yang bisa dimasuki. Berjalan bebas, pegawai, pengunjung, kegiatan, keranjang belanja, dan cermin.
-import * as T from 'three';
+import * as T from '../vendor/three.module.min.js';
 import { U, M } from './bahan.js';
 import { MB } from './model.js';
 import { Isi } from './perabot.js';

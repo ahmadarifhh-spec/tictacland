@@ -1,6 +1,6 @@
 // Tahap akhir gambar: bayangan celah (AO), kabut bercahaya, sinar matahari, pantulan jalan basah, kabur gerak, pewarnaan film.
-import * as T from 'three';
-import { UnrealBloomPass } from 'pp/UnrealBloomPass.js';
+import * as T from '../vendor/three.module.min.js';
+import { UnrealBloomPass } from '../vendor/pp/UnrealBloomPass.js';
 import { U } from './bahan.js';
 const V='varying vec2 v; void main(){ v=uv; gl_Position=vec4(position.xy,0.,1.); }';
 const POS=`uniform sampler2D tD; uniform mat4 iP; varying vec2 v; vec3 vp(vec2 u){ vec4 p=iP*vec4(vec3(u,texture2D(tD,u).x)*2.-1.,1.); return p.xyz/p.w; } float ign(vec2 p){ return fract(52.9829189*fract(dot(p,vec2(.06711056,.00583715)))); }

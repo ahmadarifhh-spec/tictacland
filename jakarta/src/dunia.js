@@ -1,5 +1,5 @@
 // Dunia: memuat petak kota di sekitar pemain, langit, cahaya, benda jalan, dan tumbukan.
-import * as T from 'three';
+import * as T from '../vendor/three.module.min.js';
 import { U, M } from './bahan.js';
 import { hiasBlokM } from './rambu.js';
 import { modelProp, ikon } from './model.js';

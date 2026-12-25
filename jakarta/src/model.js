@@ -1,5 +1,5 @@
 // Model 3D dibuat dengan kode. Arah depan = +z.
-import * as T from 'three';
+import * as T from '../vendor/three.module.min.js';
 import { IKLAN } from './iklan.js';
 const {sin,cos,PI,hypot,min,max,abs}=Math, TAU=PI*2;
 export const S={ cat:[.34,.25,0,1], mat:[.85,0,0,0], plastik:[.5,0,0,0], kaca:[.08,.6,0,0], krom:[.22,.9,0,0], ban:[.95,0,0,0], lampu:[.3,0,1,0], lampuR:[.3,0,.35,0], kain:[.95,0,0,0], catMat:[.7,0,0,1], kayu:[.85,0,0,0], redup:[.35,0,.1,0], kulit:[.92,.024,0,0] };

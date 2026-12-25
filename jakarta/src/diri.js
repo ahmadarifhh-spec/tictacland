@@ -22,7 +22,7 @@ import { Kampung } from './kampung.js';
 import { Hujan } from './hujan.js';
 import { Pulang } from './pulang.js';
 import { ASAL, pakaiAsal } from './asal.js';
-import * as T from 'three';
+import * as T from '../vendor/three.module.min.js';
 import { MB, S as S_ } from './model.js';
 import { M } from './bahan.js';
 PESAN.push(...PESANCINTA);

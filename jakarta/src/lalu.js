@@ -1,5 +1,5 @@
 // Lalu lintas dan pejalan kaki pada jaringan jalan asli.
-import * as T from 'three';
+import * as T from '../vendor/three.module.min.js';
 import { M } from './bahan.js';
 import { KENDARAAN } from './model.js';
 import { gaya , irama } from './orang.js';

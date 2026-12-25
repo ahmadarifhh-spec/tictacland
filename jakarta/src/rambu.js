@@ -1,5 +1,5 @@
 // Rambu hijau di atas jalan besar (nama jalan asli di persimpangan depan) dan hiasan bangunan ikonik.
-import * as T from 'three';
+import * as T from '../vendor/three.module.min.js';
 import { M } from './bahan.js'; import { LAPIS } from './lapis.js';
 const {hypot,atan2,abs,sin,cos,PI,min,max}=Math;
 export function papanKanvas(w,h,px,f,o={}){ const c=document.createElement('canvas');c.width=px;c.height=px*h/w|0;f(c.getContext('2d'),c.width,c.height); const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=8; const m=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshStandardMaterial({map:t,emissiveMap:t,emissive:0xffffff,emissiveIntensity:o.nyala??.08,roughness:.5,side:o.sisi??T.FrontSide,transparent:!!o.tembus}));m.userData={c,t};return m }

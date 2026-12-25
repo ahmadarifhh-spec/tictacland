@@ -1,5 +1,5 @@
 // Bahan (material) bersama + seragam siang/malam
-import * as T from 'three';
+import * as T from '../vendor/three.module.min.js';
 import { teksturKota, teksturTanah, derau, atlasPapan, teksturDaun, teksturPaku, teksturDetail } from './tekstur.js';
 import { atlasIklan } from './iklan.js';
 import { NLAPIS, LAPIS } from './lapis.js';

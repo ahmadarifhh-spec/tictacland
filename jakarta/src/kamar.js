@@ -1,6 +1,6 @@
 // Kamar kos: ruang tersendiri untuk tidur, mandi, menulis, bercermin, dan pulang. Juga pintu kos di gang.
 import { papanKanvas, teksPas } from './rambu.js';
-import * as T from 'three';
+import * as T from '../vendor/three.module.min.js';
 import { M, U } from './bahan.js';
 import { MB, S, tulis } from './model.js';
 const {sin,cos,PI,atan2,min,max,random}=Math;

@@ -1,5 +1,5 @@
 // Isi kota: setiap jenis toko dan gedung yang bisa dimasuki, tata ruangnya, dan apa yang bisa dilakukan di sana.
-import * as T from 'three';
+import * as T from '../vendor/three.module.min.js';
 import { teksturLayar, teksPas, WR } from './perabot.js';
 import { OP } from './orang.js';
 import { S as BH } from './model.js';
