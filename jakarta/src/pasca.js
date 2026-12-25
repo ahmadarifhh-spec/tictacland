@@ -25,7 +25,7 @@ void main(){ vec3 c=texture2D(tC,v).rgb; float d0=texture2D(tD,v).x; vec3 p=vp(v
 #ifdef SINAR
  c+=texture2D(tG,v).rgb*scol*sp.z;
 #endif
- gl_FragColor=vec4(c,1.); }`,{...u},{...(Q.ao?{AO:Q.ao>1?1:2}:{}),...(Q.ssr?{SSR:1}:{}),...(Q.sinar?{SINAR:1}:{})});
+ c=vec3(c.r>=0.?min(c.r,60.):0.,c.g>=0.?min(c.g,60.):0.,c.b>=0.?min(c.b,60.):0.); gl_FragColor=vec4(c,1.); }`,{...u},{...(Q.ao?{AO:Q.ao>1?1:2}:{}),...(Q.ssr?{SSR:1}:{}),...(Q.sinar?{SINAR:1}:{})});
     const g=this.g;this.mF=bikin(`${T.ShaderChunk.tonemapping_pars_fragment}
 uniform sampler2D tC; uniform float abu,kilat,mlm,laju,t,tepi; uniform vec2 px; varying vec2 v; float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 void main(){ vec2 q=v-.5; vec3 c=texture2D(tC,v).rgb;
