@@ -25,7 +25,7 @@ Laptop: WASD jalan, 1/2/3 pilih jalan/jalan cepat/lari, Shift lari sesaat, Spasi
 - `src/tetangga.js`: 14 warga tetap di Blok M dengan nama, rumah, jadwal, kepercayaan, ingatan, utang, dan gosip; `src/nasib.js`: usia, latar, kesehatan, reputasi, bank, tagihan, utang, investasi, rumah, dan transportasi; `src/kerja.js`: delapan karier dan lima usaha; `src/takdir.js`: kejadian tanpa penanda misi, kabar kota, linimasa, dan akibat permanen; `src/lakon.js`: layar keputusan dan bilah ketepatan
 - `src/laga.js`: nyawa, tenaga, perkelahian, kerusakan kendaraan, tingkat, tantangan harian, dan tingkat kesulitan; `src/perilaku.js`: kegiatan warga sendiri, kejadian di jalan, dan ajakan pemain; `src/tugas.js`: patroli kota, tim ambulans, dan balap malam
 - `src/kasus.js`: panduan hari pertama dan kasus bersambung lima babak; kawasan khas (Kota Tua, Glodok, Tanah Abang) dan bentuk menara ada di `src/gen.js`
-- `src/nilai.js`: penilaian dan komentar pemain lewat Issues repositori ini; tutup Issue sebagai "not planned" untuk menyembunyikannya dari game
+- `src/nilai.js`, `src/jaring.js`: penilaian dan komentar pemain tanpa akun lewat jaringan publik Nostr (pustaka tanda tangan `vendor/noble`, MIT); dibaca di `komentar.html`
 - `src/asal.js`, `src/pulang.js`, `src/kampung.js`: daerah asal (Padang, Tegal, Madura, Medan), tahapan Jalan Pulang, kiriman uang, panggilan video, mudik, dan kampung 3D; `src/hujan.js`: berteduh, payung, jas hujan, ojek payung
 - `tools/build_map.py`: mengolah data peta mentah menjadi `data/`
 
