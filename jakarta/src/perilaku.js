@@ -87,5 +87,5 @@ export class Perilaku{
     if(P.kaki)for(const h of c.L.org)if(P.laju>2.6&&abs(h.x-P.x)<.62&&abs(h.z-P.z)<.62&&h.pose!=='jatuh'&&h!==this.ikut?.h)this.senggol(h);
     const w=this.ikut;if(w){w.t+=dt;if(w.h.mati||!w.h.naskah||w.h.pose==='jatuh'||P.kend&&!this.dekat(w.h,30)){this.ikut=null}else if(w.t>150){c.bicara(w.h,'Aku pulang dulu, ya. Seru juga!');this.ikut=null;this.lepas(w.h);DR.R.beri({teman:14})}else if((w.b=(w.b??12)-dt)<0){w.b=ac(14,24);c.bicara(w.h,pk(['Panas ya hari ini.','Kamu sering lewat sini?','Eh, ada kucing.','Jalan bareng begini enak juga.','Trotoarnya makin rapi, ya.','Lapar nggak, sih?']))}}
     const K=this.K;if(K){this.dt=dt;let r;try{r=K.g.next()}catch(e){console.warn(e);r={done:1}}if(r.done||(K.t+=dt)>200){this.akhir=K.j;this.K=null;for(const h of K.org)if(!h.mati&&h.naskah&&!h.lg)this.lepas(h);this.tk=ac(70,130)/(.7+c.DT.sulit*.3)}}
-    else if(!P.kend&&!c.sibukMisi()&&!DR.sibuk&&!c.sibuk()&&!(P.cari>0)&&!DR.CK.h&&!DR.LG.tempur&&!DR.TG?.a&&(this.tk-=dt)<0){this.tk=12;if((DR.S.main||0)>.6)this.mulai(this.pilihKejadian())} }
+    else if(!P.kend&&!c.sibukMisi()&&!DR.sibuk&&!c.sibuk()&&!(P.cari>0)&&!DR.CK.h&&!DR.LG.tempur&&!DR.TG?.a&&!DR.KS?.a&&(this.tk-=dt)<0){this.tk=12;if((DR.S.main||0)>.6)this.mulai(this.pilihKejadian())} }
 }

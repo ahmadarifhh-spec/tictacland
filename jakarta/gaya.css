@@ -130,3 +130,5 @@ body:has(#babak.on) #sasar,body:has(#besar.on) #sasar,body:has(#lakon.on) #sasar
 @media(orientation:portrait){.hp #babak{max-width:calc(100vw - 150px)}.hp #babak b{font-size:23px}.hp #babak span{font-size:14.5px}}
 body:has(#batin.on) #babak{opacity:0}
 @media(orientation:portrait){.hp #cari{position:fixed;left:14px;right:auto;justify-self:start;width:max-content;transform:none;top:calc(250px + env(safe-area-inset-top));text-align:left;background:#0f1b24b8;padding:4px 10px 6px;border-radius:4px}}
+.hp #merek{font-size:22px;white-space:nowrap}
+#kin{margin:8px 20px 0;font-size:13.5px;opacity:.85}

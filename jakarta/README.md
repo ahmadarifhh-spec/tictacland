@@ -1,4 +1,4 @@
-# Jakarta 24 Jam
+# Anak Rantau
 
 Game 3D dunia terbuka di browser (laptop dan HP) dengan peta asli seluruh Jakarta: jalan, gang, sungai, rel, dan bentuk bangunan. Berdiri sendiri, terpisah dari game lain di repositori ini.
 
@@ -24,6 +24,7 @@ Laptop: WASD jalan, 1/2/3 pilih jalan/jalan cepat/lari, Shift lari sesaat, Spasi
 - `src/ruang.js`: masuk dan keluar gedung, berjalan di dalam, pegawai dan pengunjung, keranjang belanja, cermin; `src/tempat.js`: 32 jenis tempat dan semua kegiatannya; `src/perabot.js`: perabot, lantai, dinding, dan rak barang
 - `src/tetangga.js`: 14 warga tetap di Blok M dengan nama, rumah, jadwal, kepercayaan, ingatan, utang, dan gosip; `src/nasib.js`: usia, latar, kesehatan, reputasi, bank, tagihan, utang, investasi, rumah, dan transportasi; `src/kerja.js`: delapan karier dan lima usaha; `src/takdir.js`: kejadian tanpa penanda misi, kabar kota, linimasa, dan akibat permanen; `src/lakon.js`: layar keputusan dan bilah ketepatan
 - `src/laga.js`: nyawa, tenaga, perkelahian, kerusakan kendaraan, tingkat, tantangan harian, dan tingkat kesulitan; `src/perilaku.js`: kegiatan warga sendiri, kejadian di jalan, dan ajakan pemain; `src/tugas.js`: patroli kota, tim ambulans, dan balap malam
+- `src/kasus.js`: panduan hari pertama dan kasus bersambung lima babak; kawasan khas (Kota Tua, Glodok, Tanah Abang) dan bentuk menara ada di `src/gen.js`
 - `tools/build_map.py`: mengolah data peta mentah menjadi `data/`
 
 ## Sumber dan lisensi
