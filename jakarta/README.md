@@ -6,7 +6,7 @@ Game 3D dunia terbuka di browser (laptop dan HP) dengan peta asli seluruh Jakart
 Buka lewat server web, misalnya `python3 -m http.server` dari folder repositori, lalu kunjungi `/jakarta/`.
 
 ## Kendali
-Laptop: WASD jalan, Shift lari, Spasi lompat/rem, F naik/turun, E aksi (beli, ngobrol, foto), J pukul, H klakson, R radio, C kamera, M peta, G garasi, I keadaan diri, T HP, B buku harian, 1-4 jawaban. HP: tuas kiri dan tombol di layar.
+Laptop: WASD jalan, 1/2/3 pilih jalan/jalan cepat/lari, Shift lari sesaat, Spasi lompat/rem, F naik/turun, E aksi (beli, ngobrol, foto), J pukul, H klakson, R radio, C kamera, M peta, G garasi, I keadaan diri, T HP, B buku harian. HP: tuas kiri dan tombol di layar.
 
 ## Isi folder
 - `src/gen.js`, `worker.js`: membangun kota per petak 512 m dari data peta
@@ -26,3 +26,7 @@ Laptop: WASD jalan, Shift lari, Spasi lompat/rem, F naik/turun, E aksi (beli, ng
 - Model orang, baju, dan rambut (`data/orang.bin`, `aset/o_*.webp`): MakeHuman dan paket komunitasnya (Data Collection AB, Joel Palmius, Jonas Hauquier, Margaret Toigo, Elvaerwyn, culturalibre, RehmanPolanski, aethelraed, mindfront, wdg), CC0 1.0; sudah diubah dan disederhanakan.
 - Peta detail permukaan (`aset/detail.webp`): diolah dari foto Poly Haven (rock_05, sandstone_cracks, aerial_grass_rock, forrest_ground_03, bark_brown_02, brown_planks_04), CC0 1.0.
 - Nama toko, tokoh, dan cerita adalah rekaan. Bangunan mengikuti denah dan perkiraan tinggi dari peta, sedangkan tampak depannya dibuat otomatis.
+
+## Percakapan
+
+`src/otak.js` memahami kalimat pemain dan menjawab di perangkat pemain, tanpa internet. `src/cakap.js` mengurus tampilannya. Bila halaman dibuka di Claude dan pemain mengizinkan, jawaban dibuat Claude memakai jatah pemain; bila tidak tersedia, otak lokal yang menjawab.
