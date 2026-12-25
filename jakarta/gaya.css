@@ -115,3 +115,16 @@ body:has(#pesan.on) #babak{opacity:0}
 @media(prefers-reduced-motion:reduce){#lakon{transition:none}}
 @media(orientation:portrait){.hp:not(.kamar) #batin{bottom:calc(292px + env(safe-area-inset-bottom))}}
 @media(max-height:480px){#lakon>div:last-child:not(.pas){grid-template-columns:1fr 1fr}}
+
+/* ---------- laga, tingkat, ruang layar ---------- */
+#nyawa,#tenagaL{display:none}#nyawa{height:7px}#nyawa b{background:#ff5a4a}#nyawa.lapar b{background:#ff2a1a}#tenagaL b{background:#8fe39b;transition:width .1s}
+#luka{position:fixed;inset:0;z-index:9;pointer-events:none;opacity:0;background:radial-gradient(ellipse at center,#a0000000 45%,#a00808a8 100%)}
+.bn{position:absolute;left:0;top:0;width:64px;opacity:0}.bn i{display:block;height:6px;border-radius:3px;background:linear-gradient(90deg,#ff5a4a var(--n,100%),#0f1b24b0 var(--n,100%))}.bn u{display:none;text-decoration:none;position:absolute;left:50%;bottom:9px;transform:translateX(-50%);font:italic 900 34px/1 "Barlow Condensed",sans-serif;color:var(--k)}.bn.awas u{display:block}.bn.awas.kuat u{color:#ff5a4a;font-size:44px}
+.tkt{margin-bottom:6px}.tkt>i{display:block;height:7px;border-radius:4px;background:#ffffff22;overflow:hidden}.tkt>i b{display:block;height:100%;background:var(--k)}.tkt>span{font-size:13.5px;font-weight:500;opacity:.85}.tkt p{display:flex;justify-content:space-between;gap:14px;margin:0 0 7px;font-weight:500;line-height:1.35}.tkt p b{flex:none;font-weight:600}.tkt p.jadi{opacity:.6}
+#misi em{letter-spacing:.5px;font-variant-numeric:tabular-nums}
+.adaBesar #babak,.adaBesar #batin,.lakon #babak,.cakap #babak{opacity:0!important}
+.hp #cariT{font-size:13px}
+@media(orientation:portrait){.hp #ajak{left:auto;right:calc(16px + env(safe-area-inset-right));transform:none;bottom:calc(222px + env(safe-area-inset-bottom));padding:6px 12px;font-size:14px;max-width:62vw;white-space:normal;text-align:right}.hp #gaya{transform:scale(.88);transform-origin:left bottom}.hp #besar{top:27%;bottom:auto}.hp #besar b{font-size:clamp(30px,9vw,44px)}}
+@media(orientation:portrait){.hp #alat{top:calc(124px + env(safe-area-inset-top))}.hp #misi{right:74px;max-width:none}.hp #pesan{bottom:calc(270px + env(safe-area-inset-bottom));padding:7px 14px;font-size:15px}}
+body:has(#babak.on) #sasar,body:has(#besar.on) #sasar,body:has(#lakon.on) #sasar{opacity:0}body:has(#pesan.on) .hp #ajak{opacity:0}
+@media(orientation:portrait){.hp #babak{max-width:calc(100vw - 150px)}.hp #babak b{font-size:23px}.hp #babak span{font-size:14.5px}}
