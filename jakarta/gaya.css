@@ -32,3 +32,4 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--g);color:#fff;fo
 @media(max-width:1040px){#tuts{display:none}}
 @media(orientation:portrait){.hp #pesan{top:auto;bottom:calc(212px + env(safe-area-inset-bottom));width:max-content}.hp #ajak{top:auto;bottom:calc(172px + env(safe-area-inset-bottom));max-width:92vw}.hp #jln{max-width:62vw}.hp #misi{max-width:60vw}}
 @media(max-height:480px){.hp #laju{bottom:98px;right:26px}.hp #laju b{font-size:38px}.hp #ajak{top:auto;bottom:112px}.hp #pesan{top:21%;max-width:44vw}}
+.hp #cari{position:fixed;left:50%;top:calc(16px + env(safe-area-inset-top));transform:translateX(-50%);background:#a3261ce6;color:#fff;padding:5px 12px;border-radius:4px;white-space:nowrap;text-shadow:none;font-size:14px}@media(orientation:portrait){.hp #cari{top:calc(118px + env(safe-area-inset-top))}}
