@@ -114,3 +114,4 @@ body:has(#pesan.on) #babak{opacity:0}
 @media(max-height:480px){#lakon{padding:12px 16px;max-height:88vh;width:min(620px,74vw)}#lakon h2{font-size:22px}#lakon p{font-size:15.5px;margin-bottom:6px}.pil{padding:8px 13px;min-height:44px}.rumahHp{grid-template-columns:repeat(6,1fr)}}
 @media(prefers-reduced-motion:reduce){#lakon{transition:none}}
 @media(orientation:portrait){.hp:not(.kamar) #batin{bottom:calc(292px + env(safe-area-inset-bottom))}}
+@media(max-height:480px){#lakon>div:last-child:not(.pas){grid-template-columns:1fr 1fr}}
