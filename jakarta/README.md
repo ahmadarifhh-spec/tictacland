@@ -14,6 +14,9 @@ Laptop: WASD jalan, 1/2/3 pilih jalan/jalan cepat/lari, Shift lari sesaat, Spasi
 - `src/lalu.js`: lalu lintas dan pejalan kaki; `src/hidup.js`: hujan, pedagang keliling, kereta, hewan, dan lainnya
 - `src/orang.js`: warga (sendi ditekuk di shader); `src/model.js`: kendaraan dan perabot
 - `src/bahan.js`, `src/pasca.js`: bahan permukaan dan tahap akhir gambar (bayangan celah, sinar, pantulan, warna)
+- `src/cahaya.js`: peta cahaya setempat (lampu jalan, toko, tenda, lampu kendaraan) dan peta keterbukaan langit (gang teduh)
+- `src/waktu.js`, `src/jam.js`: ritme kota 24 jam (kepadatan, siapa yang lewat, hari dalam sepekan) dan jam buka toko serta pedagang
+- `src/asmara.js`: tokoh, pertemuan, kencan, jadian, ngambek, cemburu, putus, lamaran, dan pernikahan
 - `src/main.js`: pemain, kendaraan, misi, petugas, tampilan
 - `src/adegan.js`: adegan warga di pinggir jalan (nongkrong, catur, gitaran, tukang sayur, juru parkir, galian, dan lainnya); `src/pembuka.js`: pembuka dari peta langit turun ke jalan
 - `src/fisika.js` (Jolt Physics): kendaraan ringsek, orang terpental, dan barang jalanan; `src/navi.js`, `navi-kerja.js` (Recast): petugas mencari jalan di gang; `src/efek.js` (Effekseer): percikan, asap, api, cipratan, kembang api
