@@ -33,3 +33,5 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--g);color:#fff;fo
 @media(orientation:portrait){.hp #pesan{top:auto;bottom:calc(212px + env(safe-area-inset-bottom));width:max-content}.hp #ajak{top:auto;bottom:calc(172px + env(safe-area-inset-bottom));max-width:92vw}.hp #jln{max-width:62vw}.hp #misi{max-width:60vw}}
 @media(max-height:480px){.hp #laju{bottom:98px;right:26px}.hp #laju b{font-size:38px}.hp #ajak{top:auto;bottom:112px}.hp #pesan{top:21%;max-width:44vw}}
 .hp #cari{position:fixed;left:50%;top:calc(16px + env(safe-area-inset-top));transform:translateX(-50%);white-space:nowrap;font-size:22px;text-align:center}@media(orientation:portrait){.hp #cari{top:calc(118px + env(safe-area-inset-top))}}
+
+#langit{position:fixed;inset:0;width:100%;height:100%;z-index:24;transition:opacity .6s}#langit.pergi{opacity:0;pointer-events:none}#lewati{position:fixed;right:calc(20px + env(safe-area-inset-right));bottom:calc(20px + env(safe-area-inset-bottom));z-index:25;background:#0f1b24d0;border-radius:4px;padding:11px 18px;min-height:44px}
