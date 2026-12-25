@@ -12,10 +12,14 @@ Laptop: WASD jalan, Shift lari, Spasi lompat/rem, F naik/turun, E aksi (beli, ng
 - `src/gen.js`, `worker.js`: membangun kota per petak 512 m dari data peta
 - `src/dunia.js`: pemuatan petak, langit, cahaya, cuaca, tumbukan
 - `src/lalu.js`: lalu lintas dan pejalan kaki; `src/hidup.js`: hujan, pedagang keliling, kereta, hewan, dan lainnya
+- `src/orang.js`: warga (sendi ditekuk di shader); `src/model.js`: kendaraan dan perabot
+- `src/bahan.js`, `src/pasca.js`: bahan permukaan dan tahap akhir gambar (bayangan celah, sinar, pantulan, warna)
 - `src/main.js`: pemain, kendaraan, misi, petugas, tampilan
 - `tools/build_map.py`: mengolah data peta mentah menjadi `data/`
 
 ## Sumber dan lisensi
 - Data peta: Overture Maps Foundation 2026-12-16; © OpenStreetMap contributors (ODbL); Google Open Buildings; Microsoft ML Buildings Data OpenStreetMap berlisensi ODbL.
-- three.js (MIT), earcut (ISC). Model, tekstur, suara, dan musik dibuat dengan kode.
+- three.js (MIT), earcut (ISC). Kendaraan, perabot, gedung, suara, dan musik dibuat dengan kode.
+- Model orang, baju, dan rambut (`data/orang.bin`, `aset/o_*.webp`): MakeHuman dan paket komunitasnya (Data Collection AB, Joel Palmius, Jonas Hauquier, Margaret Toigo, Elvaerwyn, culturalibre, RehmanPolanski, aethelraed, mindfront, wdg), CC0 1.0; sudah diubah dan disederhanakan.
+- Peta detail permukaan (`aset/detail.webp`): diolah dari foto Poly Haven (rock_05, sandstone_cracks, aerial_grass_rock, forrest_ground_03, bark_brown_02, brown_planks_04), CC0 1.0.
 - Nama toko, tokoh, dan cerita adalah rekaan. Bangunan mengikuti denah dan perkiraan tinggi dari peta, sedangkan tampak depannya dibuat otomatis.
