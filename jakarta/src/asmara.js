@@ -63,7 +63,7 @@ export class Asmara{ constructor(c,DR){ this.c=c;this.DR=DR;const S=this.S=DR.S;
   kenal(t,lv,cara){ const S=this.S,lama=S.knl.find(k=>k.id===t.id);if(lama)return lama; const d={id:t.id,nama:t.nama,umur:t.umur,g:t.g,w:t.w,lv,kontak:this.L(),jumpa:S.hari};S.knl.push(d);const setia=S.dia?.pacar&&!S.dia.mantan; if(!setia)this.fokus(d);else S.dia.curiga=(S.dia.curiga||0)+1; this.DR.R.beri({hati:12,mesra:14,teman:8});this.DR.R.kasmaran=120;this.DR.R.ingat('berkenalan dengan '+t.nama+(cara?' '+cara:''));this.DR.R.hitung('kenalan');SU.piano([392,494,587,784],.22,.06);this.c.besar(t.nama,`${t.umur} tahun, ${t.kerja[0]}, nomornya tersimpan`,'misi');this.DR.tm=22;this.c.simpan.tulis();return d }
   /* ---------- memilih jawaban, berupa janji ---------- */
   tanya(o,L,det=26,q){ return new Promise(r=>{ let s=0;const ok=i=>{if(s)return;s=1;clearTimeout(w);this.DR.pilihan(null,[]);r(i)}; const w=setTimeout(()=>ok(-1),this.c.G.uji?30:det*1000); this.DR.pilihan(o,L.map((t,i)=>[t,()=>ok(i)]),q&&this.d&&this.DR.film?this.d.nama+': '+q:q);if(this.DR.pil)this.DR.pil.t=999;if(this.c.G.uji)setTimeout(()=>ok(0),8) }) }
-  kata(o,t,ms){ this.c.bicara(o,this.DR.isi(t));return this.DR.tunggu(ms||max(1900,t.length*62)) }
+  kata(o,t,ms){ this.c.bicara(o,this.DR.isi(t));return this.DR.dengar(ms||max(1900,t.length*62)) }
   /* ---------- bertemu tidak sengaja ---------- */
   calon(){ return TOKOH.filter(t=>this.suka(t.w)&&!this.S.knl.some(k=>k.id===t.id)) }
   titikDekat(a,b,dpn){ const {P,D,C}=this.c;for(let i=0;i<60;i++){const h=C.yaw+(random()-.5)*(dpn&&i<34?1.5:6.2),r=a+random()*(b-a),x=P.x+sin(h)*r,z=P.z+cos(h)*r;if(!D.dinding(x,z,.6)&&!D.air(x,z)&&!D.dinding((x+P.x)/2,(z+P.z)/2,.3))return{x,z}} return null }
