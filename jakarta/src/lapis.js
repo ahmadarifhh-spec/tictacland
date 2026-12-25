@@ -12,12 +12,13 @@ export const LAPIS = {
   kampungC:{w:6,h:3,cx:1,cy:1}, kampungD:{w:5,h:3,cx:1,cy:1}, sampingK:{w:8,h:3,cx:2,cy:1},
   tokoMakan:{w:4.5,h:3.8,cx:1,cy:1}, tokoBaju:{w:4.5,h:3.8,cx:1,cy:1}, tokoHP:{w:4.5,h:3.8,cx:1,cy:1}, tokoBengkel:{w:4.5,h:3.8,cx:1,cy:1}, tokoSalon:{w:4.5,h:3.8,cx:1,cy:1}, tokoKaca:{w:4.5,h:3.8,cx:1,cy:1}, rukoTutup2:{w:4.5,h:3.8,cx:1,cy:1},
   rukoD:{w:4.5,h:3.4,cx:1,cy:1}, rukoE:{w:4.5,h:3.4,cx:3,cy:1}, sirip:{w:12,h:7.6,cx:8,cy:2}, balkon:{w:10,h:6.4,cx:4,cy:2}, acp:{w:12,h:7.6,cx:4,cy:2}, hijauan:{w:2.4,h:1.2,cx:1,cy:1}, spanduk:{w:6,h:1.6,cx:1,cy:1},
+  kolonial:{w:8,h:4.6,cx:2,cy:1}, kolonialB:{w:8,h:5,cx:2,cy:1}, kisi:{w:15.2,h:15.2,cx:8,cy:4}, perak:{w:12,h:15.2,cx:8,cy:4}, kain:{w:4.5,h:3.8,cx:1,cy:1}, led:{w:4,h:4,cx:1,cy:1},
 };
 let i=0; for(const k in LAPIS) LAPIS[k].i=i++;
 export const NLAPIS=i;
 export const TANAH={ aspal:0, aspalTua:1, semen:2, paving:3, tanah:4, rumput:5, air:6, balas:7, lapangan:8, hijau:9, halaman:10 };
 // jenis perabot jalan yang digambar berulang
-export const PROP=['pohonA','pohonB','palem','pisang','tiang','lampu','gerobakA','gerobakB','gerobakC','motor','mobil','pot','toren','jemuran','galon','kursi','sampah','gapura','lampuMerah','halte','nisan','menara','sutet','posRonda','ac','portal','semak','tumpukBan','payung','paku','rambat','tenda','kios','umbul','baliho','teralisT','teralisP','balkon','meter','renceng','dagangan','kabelD','papanB'];
+export const PROP=['pohonA','pohonB','palem','pisang','tiang','lampu','gerobakA','gerobakB','gerobakC','motor','mobil','pot','toren','jemuran','galon','kursi','sampah','gapura','lampuMerah','halte','nisan','menara','sutet','posRonda','ac','portal','semak','tumpukBan','payung','paku','rambat','tenda','kios','umbul','baliho','teralisT','teralisP','balkon','meter','renceng','dagangan','kabelD','papanB','onthel','bolabatu','lampuAntik','lampion','rakbaju','bal'];
 export const PI_={}; PROP.forEach((p,k)=>PI_[p]=k);
 export const NSIGN={kol:4,bar:32};
 // kode usaha -> rentang papan nama pada atlas

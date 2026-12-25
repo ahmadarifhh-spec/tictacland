@@ -4,7 +4,7 @@ import * as SU from './suara.js';
 import { M } from './bahan.js';
 import { MB, S as B } from './model.js';
 import { papanKanvas, teksPas } from './rambu.js';
-import { OP } from './orang.js';
+import { OP, irama } from './orang.js';
 import { cariPintu } from './kamar.js';
 import { kenali } from './jam.js';
 import { akhirPekan } from './waktu.js';
@@ -113,7 +113,7 @@ export class Tetangga{ constructor(c,DR){ this.c=c;this.DR=DR;const S=this.S=DR.
     const j=D.jam;for(const n in this.pr)for(const m of this.pr[n])if(m.userData.jam){const [a,b]=m.userData.jam;m.visible=(j>=a&&j<b||j+24<b)&&!(D.hujan>.75&&n==='uduk')&&!(this.w.k.sakit?.i===(n==='uduk'?'ijah':'man'))}
     const isi={};for(const h of this.org){ const s=this.kapan(h.tet),W=WARGA[h.tet],o=this.tp[s.tp]; const jual=(s.tp==='uduk'&&h.tet==='ijah')||(s.tp==='gerobak'&&h.tet==='man'); isi[s.tp]??=(s.tp==='uduk'||s.tp==='gerobak')?1:0; const n=jual?0:s.dl?0:isi[s.tp]++; const kc=s.tp+(s.dl?'d':'')+n+s.ps; const dp=hypot(h.x-P.x,h.z-P.z);
       if(h.kc!==kc){ h.kc=kc;h.s=s;const a=s.dl&&o&&!o.jauh?{x:o.x+sin(o.r)*.5,z:o.z+cos(o.r)*.5,r:o.r+PI}:this.tiba(h.tet,s.tp,n);h.tj=a; if(!a||h.x===0||dp>75&&hypot((a.x??0)-P.x,(a.z??0)-P.z)>60||!this.pos0)this.letak(h,a,s);else{ if(h.sembunyi){const l=h.dlm&&this.tp[h.dlm];if(l&&!l.jauh){h.x=l.x+sin(l.r)*.6;h.z=l.z+cos(l.r)*.6;h.r=l.r}else{this.letak(h,a,s);continue}h.sembunyi=false}h.pose='jalan';h.turun=0;const R=hypot(a.x-h.x,a.z-h.z)>7&&c.G.rute?c.G.rute(h.x,h.z,a.x,a.z):null;h.j=R?R.slice(R.length>2?1:0):[[a.x,a.z]];h.ji=0;h.mc=0} }
-      if(h.sembunyi)continue; h.fase+=dt*(h.laju<.1?1:h.laju*1.75+2.1);h.diajak=max(0,(h.diajak||0)-dt);
+      if(h.sembunyi)continue; h.fase+=dt*irama(h.laju);h.diajak=max(0,(h.diajak||0)-dt);
       if(h.j){ if(h.diajak>0&&dp<4){h.laju=0;h.r+=sudut(atan2(P.x-h.x,P.z-h.z)-h.r)*min(1,dt*6);continue} let q=h.j[h.ji],d=hypot(q[0]-h.x,q[1]-h.z);const ak=h.ji===h.j.length-1; if(d<(ak?.18:1.1)){if(ak){this.letak(h,h.tj,h.s);continue}q=h.j[++h.ji];h.mc=0} h.r+=sudut(atan2(q[0]-h.x,q[1]-h.z)-h.r)*min(1,dt*7);h.laju+=((W.anak?1.9:1.45)-h.laju)*min(1,dt*5);const x=h.x,z=h.z;h.x+=sin(h.r)*h.laju*dt;h.z+=cos(h.r)*h.laju*dt;if(!(ak&&d<1.4))D.dorong(h,.26,h.y);h.y+=(D.tinggi(h.x,h.z,h.y)-h.y)*min(1,dt*8); h.mc=hypot(h.x-x,h.z-z)<h.laju*dt*.35?(h.mc||0)+dt:max(0,(h.mc||0)-dt*.5);if(h.mc>2.2){h.mc=0;h.x=q[0];h.z=q[1]} continue }
       h.laju=0;const arah=h.turun||h.pose==='gitar'?h.tj.r:h.diajak>0||dp<2.4&&P.laju<.5?atan2(P.x-h.x,P.z-h.z):h.tj.r;h.r+=sudut(arah-h.r)*min(1,dt*4); if(h.turun)h.lihat=h.diajak>0?jepit(-.9,.9,sudut(atan2(P.x-h.x,P.z-h.z)-h.r)):0;
       if(P.kend&&abs(P.kend.v)>5&&dp<1.7&&!(h.kg>this.t)){h.kg=this.t+20;c.bicara(h,'Woi! Pelan-pelan, ini gang!');this.ingat(h.tet,'ngebut di gang sampai hampir menyerempet',-5)} if(!h.turun&&P.kaki&&dp<.5&&dp>.01){h.x+=(h.x-P.x)/dp*(.5-dp);h.z+=(h.z-P.z)/dp*(.5-dp)}
