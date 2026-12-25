@@ -6,7 +6,7 @@ Game 3D dunia terbuka di browser (laptop dan HP) dengan peta asli seluruh Jakart
 Buka lewat server web, misalnya `python3 -m http.server` dari folder repositori, lalu kunjungi `/jakarta/`.
 
 ## Kendali
-Laptop: WASD jalan, Shift lari, Spasi lompat/rem, F naik/turun, E aksi (beli, ngobrol, foto), J pukul, H klakson, R radio, C kamera, M peta, G garasi. HP: tuas kiri dan tombol di layar.
+Laptop: WASD jalan, Shift lari, Spasi lompat/rem, F naik/turun, E aksi (beli, ngobrol, foto), J pukul, H klakson, R radio, C kamera, M peta, G garasi, I keadaan diri, T HP, B buku harian, 1-4 jawaban. HP: tuas kiri dan tombol di layar.
 
 ## Isi folder
 - `src/gen.js`, `worker.js`: membangun kota per petak 512 m dari data peta
@@ -17,6 +17,7 @@ Laptop: WASD jalan, Shift lari, Spasi lompat/rem, F naik/turun, E aksi (beli, ng
 - `src/main.js`: pemain, kendaraan, misi, petugas, tampilan
 - `src/adegan.js`: adegan warga di pinggir jalan (nongkrong, catur, gitaran, tukang sayur, juru parkir, galian, dan lainnya); `src/pembuka.js`: pembuka dari peta langit turun ke jalan
 - `src/fisika.js` (Jolt Physics): kendaraan ringsek, orang terpental, dan barang jalanan; `src/navi.js`, `navi-kerja.js` (Recast): petugas mencari jalan di gang; `src/efek.js` (Effekseer): percikan, asap, api, cipratan, kembang api
+- `src/diri.js`: diri pemain (membuat tokoh, HP, buku harian, teman jalan, libur, mimpi); `src/rasa.js`: tujuh kebutuhan, perasaan, dan suara batin; `src/kamar.js`: kamar kos dan pintunya; `src/pesan.js`: isi pesan, tujuan libur, dan cerita mimpi; `src/udara.js`: debu dan daun di udara
 - `tools/build_map.py`: mengolah data peta mentah menjadi `data/`
 
 ## Sumber dan lisensi
