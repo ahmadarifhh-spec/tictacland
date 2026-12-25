@@ -1,6 +1,6 @@
 // Bahan (material) bersama + seragam siang/malam
 import * as T from 'three';
-import { teksturKota, teksturTanah, derau, atlasPapan, teksturDaun, teksturDetail } from './tekstur.js';
+import { teksturKota, teksturTanah, derau, atlasPapan, teksturDaun, teksturPaku, teksturDetail } from './tekstur.js';
 import { NLAPIS, LAPIS } from './lapis.js';
 export const U={ malam:{value:0}, waktu:{value:0}, basah:{value:.22}, angin:{value:1}, sunV:{value:new T.Vector3}, sunC:{value:new T.Color} };
 export const M={};
@@ -56,6 +56,7 @@ else if(vS.w>.5){ float d=texture(uDet,vec3(du/1.9,0.)).b; float kt=smoothstep(.
   const daun=teksturDaun(); M.daun=new T.MeshStandardMaterial({map:daun,alphaTest:.42,side:T.DoubleSide,roughness:1,alphaToCoverage:!hp}); M.daun.onBeforeCompile=s=>{ s.uniforms.uWaktu=U.waktu;s.uniforms.uSunV=U.sunV;s.uniforms.uSunC=U.sunC; s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nuniform float uWaktu; attribute vec3 aC3; varying vec3 vT; varying float vHu;').replace('#include <begin_vertex>',`#include <begin_vertex>
 vT=aC3; vec3 ip=vec3(instanceMatrix[3][0],0.,instanceMatrix[3][2]); vHu=fract(sin(dot(floor(ip.xz*3.),vec2(12.9,78.2)))*43758.5); float gy=sin(uWaktu*1.3+ip.x*.3+ip.z*.2+position.y*.6)*.035*max(0.,position.y-1.5); transformed.x+=gy; transformed.z+=gy*.6;`); s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vT; varying float vHu; uniform vec3 uSunV,uSunC;').replace('#include <map_fragment>','#include <map_fragment>\ndiffuseColor.rgb*=vT*mix(vec3(1.18,1.02,.8),vec3(.82,.95,.95),vHu)*1.12;').replace('#include <lights_physical_fragment>','#include <lights_physical_fragment>\nmaterial.specularColor=vec3(.012);').replace('#include <emissivemap_fragment>','{ vec3 vd=normalize(-vViewPosition); float tb=pow(max(dot(vd,uSunV),0.),4.)*.5+.09; totalEmissiveRadiance+=diffuseColor.rgb*vec3(1.1,1.05,.5)*uSunC*tb*smoothstep(.35,.95,vT.g); }').replace('#include <normal_fragment_begin>','#include <normal_fragment_begin>\nnormal=normalize(vNormal);') };
   M.daunD=new T.MeshDepthMaterial({depthPacking:T.RGBADepthPacking,map:daun,alphaTest:.42});
+  const pk=teksturPaku(); M.paku=M.daun.clone();M.paku.map=pk;M.paku.alphaTest=.36;M.paku.onBeforeCompile=M.daun.onBeforeCompile;M.pakuD=new T.MeshDepthMaterial({depthPacking:T.RGBADepthPacking,map:pk,alphaTest:.36});
   M.kabel=new T.LineBasicMaterial({color:0x14161a,transparent:true,opacity:.85});
   M.std=std; return M }
 

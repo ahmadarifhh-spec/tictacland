@@ -83,7 +83,7 @@ export function build(tx,tz,get,q){ // q: kualitas 0..2
   const rg=new RoadGrid; R.forEach((r,i)=>{ if(!(r.k>=9&&r.k!==11))rg.road(r,i,0,0) });
   for(let j=-1;j<2;j++)for(let i=-1;i<2;i++)if(i||j){ const n=get(tx+i,tz+j); if(n)n.R.forEach((r,k)=>{ if(r.k>8&&r.k!==11)return; const p=r.p; for(let q=0;q<p.length;q+=3){const x=p[q]+i*512,z=p[q+2]+j*512; if(x>-24&&x<536&&z>-24&&z<536){rg.road(r,1e5+k,i*512,j*512);break}} }) }
   const bg=new BGrid(B,Po);
-  const free=(x,z,m=1)=>x>0&&z>0&&x<512&&z<512&&rg.edge(x,z)>m*.6&&bg.dist(x,z)>m;
+  const free=(x,z,m=1)=>x>0&&z>0&&x<512&&z<512&&rg.edge(x,z)>m*.6&&bg.dist(x,z)>m&&!water[(z>>2)*128+(x>>2)];
 
   /* --- tanah, taman, air --- */
   const water=new Uint8Array(128*128); let hasW=false;
@@ -127,6 +127,7 @@ export function build(tx,tz,get,q){ // q: kualitas 0..2
             else { gb.wall(ax,az,cx,cz,0,y,L.kanstin,kc,0,true,1); gb.quad([ax,y,az,cx,y,cz,hx,y,hz,gx,y,gz],L.kanstin,kc,0); gb.quad([gx,y,gz,hx,y,hz,ex,y,ez,fx,y,fz],L.paving,med?0x9fb27c:0xffffff,0) }
             const u=acc+q*s, hh=hash(round(bx*3),round(bz*3))%1000/1000, [ox,oz]=V((a0+a1)/2,med?hw+w:hw+min(w-.35,1.5));
             if(floor(u/s)%7===(sd>0?1:4)&&w>.5&&bg.dist(ox,oz)>1.1){ put(r.k<=3?(hh<.45?P.pohonA:hh<.7?P.pohonB:P.palem):hh<.5?P.pohonB:P.pohonA,ox,y,oz,hh*6,.75+hh*.5) } else if(med&&w>.45&&(q&1))put(P.semak,ox,y,oz,hh*6,.6+hh*.4);
+            if(w>.45&&bg.dist(ox,oz)>.5){ const g=hash(round(bx*7),round(bz*5)),v=g%100; if(med?v<70:v<24||floor(u/s)%7===(sd>0?1:4)){ const [fx1,fz1]=V((a0+a1)/2+(g%17/17-.5),med?hw+w*(.5+g%5*.2):hw+w-.12); put(P.paku,fx1,y-.02,fz1,g%63/10,.7+(g>>7)%50/70); if(v%3===0){const [f2,f3]=V((a0+a1)/2+.5,med?hw+w*.6:hw+w-.3);put(P.paku,f2,y-.02,f3,g%31/5,.6+(g>>9)%40/70)} } }
             if(r.k<=4&&floor(u/s)%(r.k<=3?15:12)===8&&(sd>0||!med)){ const [lx,lz]=V((a0+a1)/2,hw+.35); if(bg.dist(lx,lz)>.4)put(P.lampu,lx,y,lz,atan2(-nx*sd,-nz*sd),r.k<=3?1:.8) }
             if(!med&&w>1.2&&hh>.95&&r.k<=4){ const [lx,lz]=V((a0+a1)/2,hw+w-.5); if(bg.dist(lx,lz)>.9){ const g=floor(rnd()*3); put(P.gerobakA+g,lx,y,lz,atan2(-nx*sd,-nz*sd),1); const [mx,mz]=V((a0+a1)/2+1.6,hw+w-.4); npc.push(mx,y,mz,atan2(-nx*sd,-nz*sd),0) } } } }
       acc+=len }
@@ -172,6 +173,10 @@ export function build(tx,tz,get,q){ // q: kualitas 0..2
     const h0=hash(x*64,z*64),r=rng(h0),o={x,z,c:cos(a),s:sin(a)},gb=ck(x,z),al=1+h0%254, fx=-o.s,fz=o.c; const X=(u,v)=>x+u*o.c-v*o.s,Z=(u,v)=>z+u*o.s+v*o.c;
     const fe=rg.edge(X(0,d/2+.5),Z(0,d/2+.5)), gap=fe+.5, muka=gap<5.5; // jarak muka bangunan ke jalan
     if(w*d>30&&q)skirt(o,w,d);
+    if(q&&f<9){ // hijau liar di kaki tembok, sulur dari tepi atap
+      const e=rng(h0^0x3c5a), S0=[[X(0,d/2+.24),Z(0,d/2+.24),o.c,o.s,w,1],[X(0,-d/2-.24),Z(0,-d/2-.24),o.c,o.s,w,0],[X(w/2+.24,0),Z(w/2+.24,0),-o.s,o.c,d,0],[X(-w/2-.24,0),Z(-w/2-.24,0),-o.s,o.c,d,0]];
+      for(const [cx,cz,ux,uz,len,dp] of S0){ if(e()<(dp?.45:.3))continue; const n=min(5,1+floor(e()*len*.5)),m=(e()-.5)*len*.6; for(let i=0;i<n;i++){ const u=dp?(e()<.5?-1:1)*(len*(.3+e()*.18)):max(-len*.48,min(len*.48,m+(e()-.5)*2.4)),px=cx+ux*u,pz=cz+uz*u; if(px<0||pz<0||px>512||pz>512||bg.dist(px,pz)<.1||rg.edge(px,pz)<.22)continue; put(P.paku,px,.0,pz,e()*6,.75+e()*.95) } }
+      if(f<5&&t<3&&e()<.4){ const yt=(t===0||t===14?3:3.4)*min(max(f,1),3)-.02,n=1+floor(e()*3),s=e()<.5?1:-1; for(let i=0;i<n;i++){ const u=s*w*(.2+e()*.28); if(rg.edge(X(u,d/2+.35),Z(u,d/2+.35))>-.2)put(P.rambat,X(u,d/2+.36),yt,Z(u,d/2+.36),e()*6,.7+e()*.6) } } }
     const S4=(y0,y1,front,side,c,back)=>{ gb.wall(X(-w/2,d/2),Z(-w/2,d/2),X(w/2,d/2),Z(w/2,d/2),y0,y1,front,c,al,true,1);gb.wall(X(w/2,d/2),Z(w/2,d/2),X(w/2,-d/2),Z(w/2,-d/2),y0,y1,side,c,al);gb.wall(X(w/2,-d/2),Z(w/2,-d/2),X(-w/2,-d/2),Z(-w/2,-d/2),y0,y1,back||side,c,al);gb.wall(X(-w/2,-d/2),Z(-w/2,-d/2),X(-w/2,d/2),Z(-w/2,d/2),y0,y1,side,c,al) };
     const kanopi=(y,dep,l,c,ww=w)=>{ const D=d/2; gb.quad([X(-ww/2,D+dep),y-.28,Z(-ww/2,D+dep),X(ww/2,D+dep),y-.28,Z(ww/2,D+dep),X(ww/2,D),y+.12,Z(ww/2,D),X(-ww/2,D),y+.12,Z(-ww/2,D)],l,c,0); gb.quad([X(ww/2,D+dep),y-.3,Z(ww/2,D+dep),X(-ww/2,D+dep),y-.3,Z(-ww/2,D+dep),X(-ww/2,D),y+.1,Z(-ww/2,D),X(ww/2,D),y+.1,Z(ww/2,D)],l,0x8a8680,0) };
     const isW=t===14||((t===0||t===1)&&muka&&w>2.4&&(shop===3||(!shop&&h0%100<(t===0?8:3))));
@@ -231,6 +236,7 @@ export function build(tx,tz,get,q){ // q: kualitas 0..2
     else if(k===7)put(P.menara,x,0,z,0,1); else if(k===8)put(P.sutet,x,0,z,0,1); else if(k===6&&rg.edge(x,z)<1)put(P.portal,x,0,z,0,1) }
   // pekarangan: pohon, pisang, pos ronda
   const nY=q?520:240; for(let i=0;i<nY;i++){ const x=rnd()*512,z=rnd()*512; if(!free(x,z,1.05))continue; const c=bg.dist(x,z),v=rnd(); if(c>=3&&v<.5)continue; put(v<.3?P.pohonB:v<.5?P.pohonA:v<.68?P.pisang:v<.8?P.semak:v<.9?P.palem:v<.94?P.tumpukBan:v<.97&&c>1.6?P.posRonda:P.pot,x,0,z,rnd()*6,.55+rnd()*.5) }
+  if(q){ const e=rng(seed^77); for(let i=0;i<2600;i++){ const x=e()*512,z=e()*512,c=bg.dist(x,z); if(c>4.5&&e()<.6||!free(x,z,.3))continue; for(let k=0;k<1+e()*3;k++)put(P.paku,x+(e()-.5)*1.1,0,z+(e()-.5)*1.1,e()*6,.7+e()) } }
   // sebar warga nongkrong
   if(hasW)for(let j=0;j<128;j++)for(let i=0;i<128;i++)if(water[j*128+i]&&rg.edge(i*4+2,j*4+2)<2)water[j*128+i]=0;
 
