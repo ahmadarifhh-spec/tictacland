@@ -12,7 +12,7 @@ const MAKS={pot:900,motor:500,pohonA:900,pohonB:900,nisan:700,tiang:400,lampu:42
 
 export class Dunia{
   constructor(scene,renderer,info,mutu){ this.scene=scene;this.rd=renderer;this.info=info;this.q=mutu;this.near=new Map;this.far=new Map;this.jobs=new Map;this.id=0;this.hilang=new Set;this.O={x:0,z:0};this.jam=15.4;this.mendung=0;this.kilat=0;this.onLoad=[];this.onUnload=[];
-    const url=new URL('./worker.js',import.meta.url); this.w=[0,1].map(()=>{ const w=new Worker(url,{type:'module'}); w.postMessage({init:new URL('../data/',import.meta.url).href,packs:info.packs}); w.sibuk=0; w.onmessage=e=>this.terima(w,e.data); w.onerror=e=>{console.error('worker',e.message);this.galat=e.message}; return w });
+    const url=new URL('./worker.js',import.meta.url); this.w=[0,1].map(()=>{ const w=new Worker(url,{type:'module'}); w.postMessage({init:new URL('../data/',import.meta.url).href,packs:info.packs,pola:info.pola}); w.sibuk=0; w.onmessage=e=>this.terima(w,e.data); w.onerror=e=>{console.error('worker',e.message);this.galat=e.message}; return w });
     this.packs=new Set(info.packs.map(p=>tk(...p))); this.langit(); this.benda(); this.ikonik(); }
   ada(tx,tz){ return this.packs.has(tk(floor(tx/4),floor(tz/4))) }
   /* ---------- langit & cahaya ---------- */
