@@ -135,7 +135,7 @@ body:has(#batin.on) #babak{opacity:0}
 
 /* ---------- kampung dan Jalan Pulang ---------- */
 .kampung #alat,.kampung #bawah,.kampung #laju,.kampung #cari,.kampung #sasar,.kampung #kanan,.kampung #bRasa,.kampung #babak,.kampung #tNaik,.kampung #tPukul,.kampung #tRem{display:none!important}.kampung .hp #misi,.hp.kampung #misi{left:14px;right:auto;max-width:78vw;top:calc(58px + env(safe-area-inset-top))}
-.video #sentuh,.video #ajak,.video #gaya,.video #merek{display:none!important}.video::after{content:'Panggilan video';position:fixed;z-index:12;left:50%;top:calc(14px + env(safe-area-inset-top));transform:translateX(-50%);background:#0f1b24c8;color:#fff;border-radius:16px;padding:6px 16px;font:600 14px Barlow,Arial}
+.video #sentuh,.video #ajak,.video #gaya,.video #merek{display:none!important}.video #hud::after{content:'Panggilan video';position:fixed;z-index:12;left:50%;top:calc(14px + env(safe-area-inset-top));transform:translateX(-50%);background:#0f1b24c8;color:#fff;border-radius:16px;padding:7px 16px;font:600 14px/18px Barlow,Arial;height:auto;width:max-content;white-space:nowrap;display:block}
 .tapak{display:flex;gap:5px;margin:6px 0 9px}.tapak i{flex:1;height:8px;border-radius:4px;background:#ffffff24}.tapak i.jadi{background:var(--k)}.tapak i.kini{background:linear-gradient(90deg,var(--k) 45%,#ffffff24 45%)}.jln>b{display:block;font-size:17px}.jln>span{display:block}.jln .ket{margin:7px 0 0}
 
 /* ---------- layar lega: peta bulat berpita, nama tempat, kotak pesan ringkas ---------- */
@@ -161,3 +161,4 @@ body:has(#batin.on) #babak{opacity:0}
 .hp.lega #cari{top:calc(118px + env(safe-area-inset-top))}
 }
 @media(orientation:portrait){.hp.lega:not(.kamar) #batin{bottom:calc(352px + env(safe-area-inset-bottom));font-size:18px}.hp.lega #pesan{left:14px;transform:none;bottom:auto;top:calc(108px + env(safe-area-inset-top));max-width:70vw}.hp.lega #ajak{bottom:calc(158px + env(safe-area-inset-bottom))}.hp.lega #notif{top:calc(58px + env(safe-area-inset-top))}.hp.lega.adaNama #ajak{bottom:calc(158px + env(safe-area-inset-bottom))}}
+.kfilm #sentuh,.kfilm #gaya,.kfilm #ajak{display:none!important}
