@@ -132,3 +132,32 @@ body:has(#batin.on) #babak{opacity:0}
 @media(orientation:portrait){.hp #cari{position:fixed;left:14px;right:auto;justify-self:start;width:max-content;transform:none;top:calc(250px + env(safe-area-inset-top));text-align:left;background:#0f1b24b8;padding:4px 10px 6px;border-radius:4px}}
 .hp #merek{font-size:22px;white-space:nowrap}
 #kin{margin:8px 20px 0;font-size:13.5px;opacity:.85}
+
+/* ---------- kampung dan Jalan Pulang ---------- */
+.kampung #alat,.kampung #bawah,.kampung #laju,.kampung #cari,.kampung #sasar,.kampung #kanan,.kampung #bRasa,.kampung #babak,.kampung #tNaik,.kampung #tPukul,.kampung #tRem{display:none!important}.kampung .hp #misi,.hp.kampung #misi{left:14px;right:auto;max-width:78vw;top:calc(58px + env(safe-area-inset-top))}
+.video #sentuh,.video #ajak,.video #gaya,.video #merek{display:none!important}.video::after{content:'Panggilan video';position:fixed;z-index:12;left:50%;top:calc(14px + env(safe-area-inset-top));transform:translateX(-50%);background:#0f1b24c8;color:#fff;border-radius:16px;padding:6px 16px;font:600 14px Barlow,Arial}
+.tapak{display:flex;gap:5px;margin:6px 0 9px}.tapak i{flex:1;height:8px;border-radius:4px;background:#ffffff24}.tapak i.jadi{background:var(--k)}.tapak i.kini{background:linear-gradient(90deg,var(--k) 45%,#ffffff24 45%)}.jln>b{display:block;font-size:17px}.jln>span{display:block}.jln .ket{margin:7px 0 0}
+
+/* ---------- layar lega: peta bulat berpita, nama tempat, kotak pesan ringkas ---------- */
+#mini{--m:80;--t:80}
+#bMenu,#tLain{display:none}
+.lega #merek,.lega #tenaga,.lega #segar,.lega #napas{display:none!important}
+.lega #mini{box-sizing:border-box;border:0;padding:6px;width:96px;height:96px;background:conic-gradient(from 180deg,#ff5d78 0deg calc(var(--m)*1.76deg),#00000066 calc(var(--m)*1.76deg) 176deg,#0000 176deg 184deg,#00000066 184deg calc(360deg - var(--t)*1.76deg),#6cc6f2 calc(360deg - var(--t)*1.76deg) 356deg,#0000 356deg);box-shadow:0 2px 10px #0006}
+.lega #uang{font:italic 800 27px/1 "Barlow Condensed",Impact,sans-serif;letter-spacing:.4px;color:#ff8296;text-shadow:0 2px 0 #1a1016,0 0 8px #0008}.lega #jam{font-weight:600;font-size:13px;opacity:.85}
+.lega #misi{background:#0b0d10c9;border-left:0;border-radius:6px;padding:9px 13px 10px;transition:padding .2s}.lega #misi b{font:600 14px/1.25 Barlow,Arial;color:#fff;letter-spacing:0}.lega #misi span{font-size:14px;line-height:1.35;opacity:.86}
+.lega.misiRingkas #misi{padding:6px 11px;background:#0b0d1090}.lega.misiRingkas #misi span,.lega.misiRingkas #misi em{display:none}.lega.misiRingkas #misi b{font-size:13px;opacity:.85}
+.lega #pesan{background:#0b0d10d4;border-radius:6px;text-align:left}
+.lega #jln{font:italic 800 25px/1.05 "Barlow Condensed",Impact,sans-serif;text-shadow:0 2px 0 #14110f,0 0 10px #000a}.lega #drh{color:#fff;font-weight:600;font-size:12px;letter-spacing:.6px;text-transform:uppercase;opacity:.9}
+.lega #bawah>div{opacity:0;transition:opacity .7s}.lega.adaNama #bawah>div{opacity:1}
+.lega #bRasa span{opacity:0;transition:opacity .5s}.lega.adaRasa #bRasa span{opacity:1}
+@media(orientation:portrait){
+.hp.lega #bRasa{top:calc(12px + env(safe-area-inset-top));left:12px}.hp.lega #kanan{top:calc(14px + env(safe-area-inset-top))}
+.hp.lega #misi{left:14px;right:auto;max-width:66vw;top:calc(62px + env(safe-area-inset-top))}
+.hp.lega #bawah{top:auto;bottom:calc(218px + env(safe-area-inset-bottom));left:14px;right:16px;flex-direction:row;align-items:flex-end;justify-content:space-between;pointer-events:none}.hp.lega #bawah>div{text-align:right;max-width:56vw;padding-bottom:36px}.hp.lega #jln{max-width:none}
+.hp.lega #gaya{bottom:calc(164px + env(safe-area-inset-bottom));transform:scale(.8)}
+.hp.lega #alat{top:calc(70px + env(safe-area-inset-top))}.hp.lega #bMenu{display:grid}.hp.lega:not(.menuBuka) #alat button:not(#bMenu):not(#bHp){display:none}
+.hp.lega #tombol{grid-template-columns:repeat(3,58px)}.hp.lega #tombol button{height:58px}.hp.lega #tAksi{order:1}.hp.lega #tNaik{order:2}.hp.lega #tLain{order:3;display:block;font-size:16px;letter-spacing:1px;opacity:.75}.hp.lega #tPukul{order:4}.hp.lega #tRem{order:5}
+.hp.lega:not(.perluNaik) #tNaik,.hp.lega:not(.perluPukul):not(.kendara) #tPukul,.hp.lega:not(.perluPukul):not(.kendara) #tRem{display:none!important}.hp.lega.kendara #tLain,.hp.lega.dalam #tLain{display:none}
+.hp.lega #cari{top:calc(118px + env(safe-area-inset-top))}
+}
+@media(orientation:portrait){.hp.lega:not(.kamar) #batin{bottom:calc(352px + env(safe-area-inset-bottom));font-size:18px}.hp.lega #pesan{left:14px;transform:none;bottom:auto;top:calc(108px + env(safe-area-inset-top));max-width:70vw}.hp.lega #ajak{bottom:calc(158px + env(safe-area-inset-bottom))}.hp.lega #notif{top:calc(58px + env(safe-area-inset-top))}.hp.lega.adaNama #ajak{bottom:calc(158px + env(safe-area-inset-bottom))}}
