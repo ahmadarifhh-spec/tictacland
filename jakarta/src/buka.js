@@ -1,2 +1,0 @@
-// Membuka data gzip. Peramban lama (iOS di bawah 16.4) tidak punya DecompressionStream, jadi memakai fflate.
-export async function bukaGz(b){ const u=new Uint8Array(b);if(u[0]!==31||u[1]!==139)return b; if(typeof DecompressionStream==='function')return new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(); const{gunzipSync}=await import('../vendor/fflate/fflate.js'),h=gunzipSync(u);return h.byteLength===h.buffer.byteLength?h.buffer:h.buffer.slice(h.byteOffset,h.byteOffset+h.byteLength) }
