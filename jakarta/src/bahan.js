@@ -10,15 +10,15 @@ export function buatBahan(aniso){
   // gedung
   const gedung=std({roughness:.9,metalness:0},s=>{
     s.vertexShader=s.vertexShader.replace('#include <common>',`#include <common>
-attribute vec2 aUv; attribute vec4 aC; attribute vec4 aL; varying vec2 vU; varying vec4 vC; varying float vL; varying float vY;`).replace('#include <begin_vertex>',`#include <begin_vertex>
-vU=aUv; vC=aC; vL=aL.x*255.; vY=position.y;`);
+attribute vec2 aUv; attribute vec4 aC; attribute vec4 aL; varying vec2 vU; varying vec4 vC; flat varying float vK; varying float vL; varying float vY;`).replace('#include <begin_vertex>',`#include <begin_vertex>
+vU=aUv; vC=aC; vK=floor(aC.a*255.+.5)/255.; vL=aL.x*255.; vY=position.y;`);
     s.fragmentShader=s.fragmentShader.replace('#include <common>',`#include <common>
-precision highp sampler2DArray; uniform sampler2DArray uKota; uniform vec2 uSel[${NLAPIS}]; uniform float uMalam; varying vec2 vU; varying vec4 vC; varying float vL; varying float vY; float gMask; vec3 gEm;
+precision highp sampler2DArray; uniform sampler2DArray uKota; uniform vec2 uSel[${NLAPIS}]; uniform float uMalam; varying vec2 vU; varying vec4 vC; flat varying float vK; varying float vL; varying float vY; float gMask; vec3 gEm;
 float h21(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}`).replace('#include <map_fragment>',`
 vec4 tx=texture(uKota,vec3(vU,floor(vL+.5))); gMask=tx.a; vec3 tint=pow(vC.rgb,vec3(2.2)); diffuseColor.rgb=tx.rgb*mix(tint,vec3(1.),gMask*.85);
 diffuseColor.rgb*=mix(.72,1.,smoothstep(0.,1.6,vY));
-vec2 sel=floor(vU*uSel[int(vL+.5)]); float hs=h21(sel+vC.a*97.13+.37), nyala=step(vC.a<.002?2.:.52,hs); vec3 wl=mix(vec3(1.,.72,.38),vec3(.86,.93,1.),step(.86,h21(sel+vC.a*31.7+3.1)));
-gEm=tx.rgb*wl*gMask*nyala*uMalam*(1.1+hs*2.2);`).replace('#include <roughnessmap_fragment>','float roughnessFactor=mix(roughness,.13,step(.8,gMask));').replace('#include <metalnessmap_fragment>','float metalnessFactor=step(.8,gMask)*.55;').replace('#include <emissivemap_fragment>','totalEmissiveRadiance+=gEm;');
+vec2 sel=floor(vU*uSel[int(vL+.5)]); float hs=h21(sel+vK*97.13+.37), nyala=step(vK<.002?2.:.52,hs); vec3 wl=mix(vec3(1.,.72,.38),vec3(.86,.93,1.),step(.86,h21(sel+vK*31.7+3.1)));
+gEm=tx.rgb*wl*gMask*nyala*uMalam*(.5+hs*1.5);`).replace('#include <roughnessmap_fragment>','float roughnessFactor=mix(roughness,.13,step(.8,gMask));').replace('#include <metalnessmap_fragment>','float metalnessFactor=step(.8,gMask)*.55;').replace('#include <emissivemap_fragment>','totalEmissiveRadiance+=gEm; totalEmissiveRadiance+=diffuseColor.rgb*vec3(1.,.74,.46)*uMalam*.17*smoothstep(11.,0.,vY);');
   },'gedung');
   // tanah: digambar sebagai lapisan cat
   const buatTanah=(mark)=>std({roughness:.9,metalness:0,transparent:mark,depthWrite:false},s=>{
@@ -35,9 +35,9 @@ diffuseColor.rgb=col;`).replace('#include <roughnessmap_fragment>','float roughn
   },mark?'marka':'tanah');
   // benda serbaguna: warna per titik + sifat permukaan (kasar, logam, menyala, dicat)
   const benda=(key,extraV='',extraHead='')=>std({roughness:.6,metalness:0},s=>{ s.vertexShader=s.vertexShader.replace('#include <common>',`#include <common>
-attribute vec4 aC; attribute vec4 aS; attribute vec3 aCat; varying vec3 vC; varying vec4 vS; uniform float uWaktu; ${extraHead}`).replace('#include <begin_vertex>',`#include <begin_vertex>
-vec3 cat=aCat; vC=mix(aC.rgb,aC.rgb*cat,aS.w); vS=aS; ${extraV}`); s.fragmentShader=s.fragmentShader.replace('#include <common>',`#include <common>
-varying vec3 vC; varying vec4 vS; uniform float uMalam;`).replace('#include <map_fragment>','diffuseColor.rgb=pow(vC,vec3(2.2));').replace('#include <roughnessmap_fragment>','float roughnessFactor=vS.x;').replace('#include <metalnessmap_fragment>','float metalnessFactor=vS.y;').replace('#include <emissivemap_fragment>','totalEmissiveRadiance+=pow(vC,vec3(2.2))*vS.z*(.25+uMalam*6.);') },key);
+attribute vec4 aC; attribute vec4 aS; attribute vec3 aCat; varying vec3 vC; varying vec4 vS; varying float vTg; uniform float uWaktu; ${extraHead}`).replace('#include <begin_vertex>',`#include <begin_vertex>
+vec3 cat=aCat; vC=mix(aC.rgb,aC.rgb*cat,aS.w); vS=aS; vTg=position.y; ${extraV}`); s.fragmentShader=s.fragmentShader.replace('#include <common>',`#include <common>
+varying vec3 vC; varying vec4 vS; varying float vTg; uniform float uMalam;`).replace('#include <map_fragment>','diffuseColor.rgb=pow(vC,vec3(2.2));').replace('#include <roughnessmap_fragment>','float roughnessFactor=vS.x;').replace('#include <metalnessmap_fragment>','float metalnessFactor=vS.y;').replace('#include <emissivemap_fragment>','totalEmissiveRadiance+=pow(vC,vec3(2.2))*vS.z*(.25+uMalam*6.); totalEmissiveRadiance+=diffuseColor.rgb*vec3(1.,.74,.46)*uMalam*.17*smoothstep(11.,0.,vTg);') },key);
   M.gedung=gedung; M.tanah=buatTanah(false); M.marka=buatTanah(true); M.benda=benda('benda');
   M.papan=new T.MeshStandardMaterial({map:atlasPapan(aniso),roughness:.55,emissive:0xffffff,emissiveIntensity:0}); M.papan.emissiveMap=M.papan.map;
   const daun=teksturDaun(); M.daun=new T.MeshStandardMaterial({map:daun,alphaTest:.42,side:T.DoubleSide,roughness:.85}); M.daun.onBeforeCompile=s=>{ s.uniforms.uWaktu=U.waktu; s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nuniform float uWaktu; attribute vec3 aC3; varying vec3 vT;').replace('#include <begin_vertex>',`#include <begin_vertex>
