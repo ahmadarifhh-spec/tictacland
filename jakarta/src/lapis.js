@@ -17,8 +17,8 @@ let i=0; for(const k in LAPIS) LAPIS[k].i=i++;
 export const NLAPIS=i;
 export const TANAH={ aspal:0, aspalTua:1, semen:2, paving:3, tanah:4, rumput:5, air:6, balas:7, lapangan:8, hijau:9, halaman:10 };
 // jenis perabot jalan yang digambar berulang
-export const PROP=['pohonA','pohonB','palem','pisang','tiang','lampu','gerobakA','gerobakB','gerobakC','motor','mobil','pot','toren','jemuran','galon','kursi','sampah','gapura','lampuMerah','halte','nisan','menara','sutet','posRonda','ac','portal','semak','tumpukBan','payung','paku','rambat','tenda','kios','umbul','baliho'];
+export const PROP=['pohonA','pohonB','palem','pisang','tiang','lampu','gerobakA','gerobakB','gerobakC','motor','mobil','pot','toren','jemuran','galon','kursi','sampah','gapura','lampuMerah','halte','nisan','menara','sutet','posRonda','ac','portal','semak','tumpukBan','payung','paku','rambat','tenda','kios','umbul','baliho','teralisT','teralisP','balkon','meter','renceng','dagangan','kabelD','papanB'];
 export const PI_={}; PROP.forEach((p,k)=>PI_[p]=k);
 export const NSIGN={kol:4,bar:32};
 // kode usaha -> rentang papan nama pada atlas
-export const PAPAN={1:[0,18],2:[18,10],3:[28,16],4:[44,8],5:[52,8],6:[60,8],7:[68,8],9:[76,5],10:[81,5],11:[86,7],12:[93,5],13:[98,7],14:[105,4],15:[109,5],17:[114,2],18:[116,12]};
+export const PAPAN={1:[0,15],19:[15,3],2:[18,10],3:[28,16],4:[44,8],5:[52,8],6:[60,8],7:[68,8],9:[76,5],10:[81,5],11:[86,7],12:[93,5],13:[98,7],14:[105,4],15:[109,5],17:[114,2],18:[116,12]};

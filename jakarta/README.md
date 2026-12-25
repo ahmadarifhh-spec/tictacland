@@ -18,6 +18,7 @@ Laptop: WASD jalan, 1/2/3 pilih jalan/jalan cepat/lari, Shift lari sesaat, Spasi
 - `src/adegan.js`: adegan warga di pinggir jalan (nongkrong, catur, gitaran, tukang sayur, juru parkir, galian, dan lainnya); `src/pembuka.js`: pembuka dari peta langit turun ke jalan
 - `src/fisika.js` (Jolt Physics): kendaraan ringsek, orang terpental, dan barang jalanan; `src/navi.js`, `navi-kerja.js` (Recast): petugas mencari jalan di gang; `src/efek.js` (Effekseer): percikan, asap, api, cipratan, kembang api
 - `src/diri.js`: diri pemain (membuat tokoh, HP, buku harian, teman jalan, libur, mimpi); `src/rasa.js`: tujuh kebutuhan, perasaan, dan suara batin; `src/kamar.js`: kamar kos dan pintunya; `src/pesan.js`: isi pesan, tujuan libur, dan cerita mimpi; `src/udara.js`: debu dan daun di udara
+- `src/ruang.js`: masuk dan keluar gedung, berjalan di dalam, pegawai dan pengunjung, keranjang belanja, cermin; `src/tempat.js`: 32 jenis tempat dan semua kegiatannya; `src/perabot.js`: perabot, lantai, dinding, dan rak barang
 - `tools/build_map.py`: mengolah data peta mentah menjadi `data/`
 
 ## Sumber dan lisensi

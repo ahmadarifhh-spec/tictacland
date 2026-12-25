@@ -75,3 +75,17 @@ body.cakap #sentuh,body.cakap #gaya,body.cakap #ajak,body.cakap #pesan,body.caka
 @media(prefers-reduced-motion:reduce){#cakap,#ckL .pikir{transition:none;animation:none}}
 #ckL .lain{align-self:center;background:none;opacity:.8;font-size:14px;font-style:italic;text-align:center;padding:2px 8px}.cakap .bub{display:none}
 .cakap #misi,.cakap #bawah,.cakap #alat,.cakap #sasar{display:none!important}
+
+/* ---------- di dalam gedung dan toko ---------- */
+.dalam #mini,.dalam #sasar,.dalam #misi{display:none!important}.hp.dalam #bawah{top:calc(104px + env(safe-area-inset-top))}
+#proses{position:fixed;z-index:14;left:50%;bottom:calc(20% + env(safe-area-inset-bottom));transform:translate(-50%,8px);width:min(300px,72vw);text-align:center;opacity:0;transition:opacity .25s,transform .25s;pointer-events:none;text-shadow:0 1px 4px #000}#proses.on{opacity:1;transform:translate(-50%,0)}#proses b{display:block;font:700 20px/1.2 "Barlow Condensed",sans-serif;margin-bottom:7px}#proses i{display:block;height:6px;border-radius:4px;background:#0f1b24b0;overflow:hidden}#proses u{display:block;height:100%;width:0;background:var(--k)}
+#krj{position:fixed;z-index:12;right:18px;top:calc(150px + env(safe-area-inset-top));display:none;background:#0f1b24d8;border-left:3px solid var(--k);border-radius:4px;padding:8px 14px;min-height:44px;text-align:left}#krj.on{display:block}#krj b,#krj span{display:block}#krj span{font-size:14px;color:var(--k)}
+#tepat{position:fixed;z-index:15;left:50%;bottom:calc(26px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(420px,92vw);background:#101c26ee;border-radius:8px;padding:14px 18px 16px;display:none;text-align:center;touch-action:none}#tepat.on{display:block}#tepat>b{display:block;font:700 22px/1.1 "Barlow Condensed",sans-serif}#tepat span{display:block;margin:4px 0 14px;font-weight:500}#tepat div{position:relative;height:26px;border-radius:4px;background:#24394a;overflow:hidden}#tepat i{position:absolute;top:0;bottom:0;background:#ffc62e}#tepat div u{position:absolute;top:0;bottom:0;width:5px;margin-left:-2px;background:#fff;box-shadow:0 0 0 1px #101c26}#tepat .pas i{background:#7be08a}#tepat .luput i{background:#e8463a}#tepat button{margin-top:14px;width:100%;min-height:58px;border-radius:6px;background:var(--k);color:#16202a;font-size:18px;touch-action:none}#tepat button:active{transform:scale(.98)}
+body:has(#tepat.on) #sentuh,body:has(#tepat.on) #gaya,body:has(#tepat.on) #ajak,body:has(#tepat.on) #alat{display:none!important}body:has(#proses.on) #ajak{display:none!important}
+#p_menu .baris+.baris{margin-top:0}#p_menu #menuL{max-height:min(56vh,520px);overflow-y:auto;touch-action:pan-y}
+.cakap #krj,.cakap #proses{display:none!important}
+@media(max-height:480px){#proses{bottom:16px}#krj{top:calc(134px + env(safe-area-inset-top));padding:5px 12px}#tepat{padding:9px 16px 11px;bottom:10px}#tepat span{margin:2px 0 8px}#tepat button{min-height:46px;margin-top:9px}#p_menu #menuL{max-height:52vh}}
+.giat #sentuh,.giat #gaya,.giat #ajak,.giat #alat,.giat #bawah{display:none!important}
+@media(max-width:560px){.hp #gaya{bottom:calc(172px + env(safe-area-inset-bottom))}.hp #ajak{bottom:calc(228px + env(safe-area-inset-bottom))}}
+.hp #krj{right:auto;left:14px;top:calc(140px + env(safe-area-inset-top))}
+@media(max-height:480px){.hp #krj{left:14px;top:calc(136px + env(safe-area-inset-top))}}
